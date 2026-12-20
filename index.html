@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tan Yuexuan · 个人主页</title>
-<meta name="description" content="Tan Yuexuan 的个人主页。关于图像处理、前端交互和一些可以亲手试试的视觉实验。">
+<title>Tan Yuexuan · AI 鉴伪研究</title>
+<meta name="description" content="Tan Yuexuan 的 AI 鉴伪研究主页。聚焦 AI 生成图像检测、局部篡改定位与检测鲁棒性，通过交互实验观察图像中的取证线索。">
 <meta name="theme-color" content="#c6e0ed">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230c303a'/%3E%3Ccircle cx='26' cy='14' r='7' fill='%23ff9b6e'/%3E%3Cpath d='M4 28 14 14 24 28M19 28l7-8 9 8' fill='%23fcf6de'/%3E%3C/svg%3E">
 <style>:root{--ink:#102f3c;--deep:#0e2835;--cream:#f8f6ed;--orange:#f78051;--pad:max(6.1vw,(100vw - 1430px)/2);--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace;font:16px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--deep);scroll-behavior:smooth}
@@ -89,34 +89,29 @@ h2 span,h2 em{color:var(--orange);font-style:normal}
 .stack{width:calc(100% - 2 * var(--pad));margin:62px auto 0}
 .project{display:grid;grid-template-columns:42% 54%;align-items:center;justify-content:space-between;border-radius:32px;padding:clamp(32px,4.3vw,78px);min-height:min(63vh,650px);position:sticky;top:max(96px,16svh);overflow:hidden;transform-origin:50% 0}
 .paper{background:#ebdfca;box-shadow:0 20px 38px -30px #43382670}
-.atlas{margin-top:21svh;top:max(118px,19svh);background:#c5dbe8;box-shadow:0 -12px 60px #0b28351c}
+.compression{margin-top:21svh;top:max(118px,19svh);background:#c5dbe8;box-shadow:0 -12px 60px #0b28351c}
 .project h3{font-size:clamp(36px,3.8vw,67px);line-height:1.22;letter-spacing:-.05em;margin:26px 0 20px}
 .project p{font-size:clamp(15px,1.22vw,20px);line-height:1.85;max-width:27em}
 .project .hint{font-size:14px;opacity:.76;margin-top:15px}
 .action{background:var(--ink);color:white;border-color:var(--ink);gap:20px;margin-top:34px;padding:15px 24px}
-.drawing,.samples{aspect-ratio:1.34;position:relative;overflow:hidden}
-.drawing{--pos:43%;color:#1b2f38;border-radius:20px;background:#fdf9ee}
-.drawing-art,.fixed-art,.drawing input{position:absolute;width:100%;height:100%;inset:0}
-.fixed-art{--solar:#fe8e54;--peak:#ffca86;--ridge:#62a699;--fir:#244d55;clip-path:inset(0 0 0 var(--pos))}
+.drawing,.samples{position:relative;overflow:hidden;border-radius:20px;background:#fdf9ee}
+.drawing{--pos:39%;aspect-ratio:4/3;color:#1b2f38}
+.drawing canvas,.drawing input,.sample-view canvas{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+#editedScene{clip-path:inset(0 0 0 var(--pos))}
 .marker{position:absolute;left:var(--pos);top:50%;translate:-50% -50%;width:43px;height:43px;background:white;border-radius:50%;box-shadow:0 2px 12px #0002;display:grid;place-items:center;font:22px Arial}
-.marker::before{content:"";position:absolute;bottom:100%;height:60vh;width:1px;background:#21374588;box-shadow:0 calc(60vh + 43px) #21374588}
-.drawing input{opacity:0;margin:0;cursor:ew-resize}
+.marker::before{content:"";position:absolute;bottom:100%;height:100vh;width:2px;background:#fffc;box-shadow:0 calc(100vh + 43px) #fffc}
+.drawing input{opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
 .drawing:focus-within .marker{outline:2px solid var(--orange)}
-.image-notes{display:flex;justify-content:space-between;padding:4% 6%;font-size:13px;color:#5b6b73}
-.samples{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;container-type:inline-size}
-.samples>div{display:grid;place-items:center;overflow:hidden;border-radius:20px}
-.mag-field{background:radial-gradient(#afc5fb 1px,transparent 1px) center/15px 15px,#eef2ff}
-.magnet{display:flex;align-items:center;gap:2cqw;justify-content:center;color:white;background:linear-gradient(120deg,#6188ff,#294bf1);border-radius:60px;width:32cqw;height:11cqw;font-weight:600;letter-spacing:-.04em;font-size:3.35cqw;box-shadow:0 2.3cqw 3.5cqw #2450ea54;transition:transform .42s cubic-bezier(.25,1.65,.45,1)}
-.magnet:hover{scale:1.05}
-.switch-field{background:#ffdcaa;transition:background .7s}
-.switch{width:29cqw;height:13cqw;border-radius:99px;background:radial-gradient(ellipse at 80% 128%,white 0 33%,transparent 34%),radial-gradient(ellipse at 120% 115%,white 0 45%,transparent 46%),#64b9f5;border:1cqw solid white;padding:1cqw;box-shadow:0 2cqw 3cqw #19113035,inset 0 .5cqw 1cqw #1116}
-.switch i{display:block;width:9cqw;aspect-ratio:1;background:linear-gradient(145deg,#fff581,#ffab14);border-radius:50%;box-shadow:inset 0 .3cqw .9cqw #fff9,0 1cqw 1cqw #0002;transition:transform .55s cubic-bezier(.55,0,.1,1)}
-.switch[aria-checked=true]{background:radial-gradient(circle at 19% 22%,white 0 1%,transparent 2%),radial-gradient(circle at 41% 62%,white 0 2%,transparent 3%),#1d274c}
-.switch[aria-checked=true] i{transform:translateX(16cqw);background:#f0f1fa}
-.switch-field:has([aria-checked=true]){background:#374169}
-.gradient-field{grid-column:1/-1;background:radial-gradient(ellipse at 88% 100%,#3c295d,#141324 72%)}
-.gradient-field span{font:700 13cqw/1 Arial;letter-spacing:-.08em;background:linear-gradient(100deg,#6be1fc,#a478ff,#f58abb,#ffc681,#fe85bc,#a478ff,#6be1fc) 0 50%/200%;background-clip:text;color:transparent;animation:flow 5s linear infinite}
-@keyframes flow{to{background-position:200% 50%}}
+.image-notes{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:4%}
+.image-notes span,.image-label{font-size:13px;padding:5px 12px;background:#0e2835db;color:white;letter-spacing:.08em;border-radius:6px}
+.drawing.mask .marker,.drawing.mask .image-notes span+span{display:none}
+.action[aria-pressed=true]{background:#f9f9ef;color:var(--ink)}
+.sample-view{position:relative;aspect-ratio:1.62;overflow:hidden;background:#1d3d4a}
+.sample-view canvas{object-position:center 64%}
+.image-label{position:absolute;left:4%;top:6%}
+.quality-controls{padding:17px 5%;display:flex;align-items:center;gap:5%;font-size:14px;font-weight:600}
+.quality-controls input{flex:1;min-width:0;height:26px;accent-color:var(--ink);cursor:pointer}
+.quality-controls output{font:bold 16px var(--mono);min-width:2ch;text-align:right}
 .lab{position:relative;height:245svh;background:#f8f6ed}
 .lab-frame{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:6svh}
 .lab-tools{gap:12px}
@@ -125,33 +120,24 @@ h2 span,h2 em{color:var(--orange);font-style:normal}
 .lab-tools button:not(:disabled):hover{color:white;background:var(--ink)}
 .lab-tools button:disabled{opacity:.3;cursor:default}
 .prev svg{rotate:90deg}.next svg{rotate:-90deg}
-.rail{display:flex;gap:2.6vw;margin:5.5svh var(--pad) 4svh;will-change:transform}
+.rail{display:flex;gap:2.6vw;margin:clamp(18px,3.2svh,50px) var(--pad) 3svh;will-change:transform}
 .study{flex:none;width:clamp(430px,47vw,max(840px,38vw))}
 .poster{height:clamp(240px,43svh,670px);border-radius:24px;display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;container-type:size}
 .study footer{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 0}
 .study h3{font-size:21px}
 .study footer span{font:14px var(--mono);opacity:.7}
-.bloom .poster{background:#294de5;color:#fffbc7;justify-items:start;padding:7%}
-.bloom .poster span{font:bold 12cqw/1 Arial;letter-spacing:-.085em;position:relative}
-.petals{width:80cqw;height:80cqw;position:absolute;left:44%;display:grid;place-items:center;rotate:var(--turn,0deg)}
-.petals i{position:absolute;width:12%;height:100%;border-radius:50%;background:#d1fc84;rotate:calc(15deg * var(--n))}
-.petals::after{content:"";width:20%;height:20%;background:#162877;z-index:1;border-radius:50%}
-.record .poster{background:linear-gradient(135deg,#ebe1ff,#febfb1 120%)}
-.disc{width:min(78cqh,76cqw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,transparent 0 1.2px,#35325920 1.5px 2px),conic-gradient(#9d99bf,#bfeffe 9%,#fff 14%,#f2bdff 17%,#adaacc 23%,#ecebf9 33%,#c8ece4 39%,#a59cbe 47%,#ddd7f7 53%,#ecfff1 57%,#ffc4ec 63%,#a7f5ff 71%,#aeabcd 78%,#ffeed5 88%,#acface 94%,#9d99bf);box-shadow:0 .5cqw .35cqw #8383a7,1cqw 3cqw 4cqw #49347955;border:1px solid #fff9;rotate:var(--spin,0deg)}
-.disc i{width:35%;height:35%;border-radius:50%;background:radial-gradient(circle,#ead9ed 0 12%,#1b1930 13%);font:bold min(2cqw,3.25cqh)/1 Arial;display:flex;align-items:center;flex-direction:column;padding-top:6.5%;color:white;letter-spacing:.2em}
-.dunes .poster{background:linear-gradient(160deg,#ec7863,#ffc890 63%);color:white}
-.dunes i{position:absolute;background:#ffe7a8;width:min(50cqh,45cqw);aspect-ratio:1;border-radius:50%;top:15%}
-.dunes i:not(:first-child){width:170%;height:120%;top:50%;background:#e97b4f;left:-20%;transform:rotate(-14deg) translateY(var(--depth,0%))}
-.dunes i:nth-child(3){left:-53%;background:#c15741;transform:rotate(18deg)}
-.dunes i:nth-child(4){left:7%;background:#9d4254;top:55%}
-.dunes i:nth-child(5){background:#662e50;left:-55%;top:60%;transform:rotate(14deg) translateY(var(--depth,0%))}
-.dunes i:nth-child(6){top:78%;background:#302740}
-.dunes strong{position:relative;font:600 9cqw/1 "SimSun",serif;letter-spacing:.35em;padding-left:.35em}
+.lab-note{font-size:15px;margin:14px var(--pad) 0;color:#47616c}
+.study p{font-size:15px;line-height:1.75;color:#47616c;margin:9px 2px 0;max-width:40em}
+.poster canvas{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:center 65%;transform:scale(var(--zoom,1))}
+.poster.spectrum{background:#140e2c}
+.spectrum canvas{object-position:center;object-fit:cover}
+.poster::after{content:"";pointer-events:none;position:absolute;inset:0 auto 0 0;width:10%;transform:translateX(var(--scan,-100%));background:linear-gradient(90deg,transparent,#fff2);border-right:1px solid #fffa}
+.reduced .poster::after{display:none}
 .lab-line{height:2px;margin-inline:var(--pad);background:#102f3c1c;overflow:hidden}
 .lab-line i{display:block;height:100%;width:33.33%;background:var(--orange);transform:translateX(var(--shift,0%))}
 .contact{min-height:92svh;position:relative;overflow:hidden;background:#102f3c;color:var(--cream);display:grid;place-items:center;text-align:center;isolation:isolate;padding:105px 24px 150px}
 .ending h2{font-size:clamp(60px,9vw,155px)}
-.ending p{margin-top:20px;color:#d2e0de}
+.ending p{margin:20px auto 0;color:#d2e0de;max-width:29em;line-height:1.95;text-wrap:balance}
 .ending .action{background:var(--cream);color:var(--ink);padding:17px 28px}
 .sea{position:absolute;inset:auto -25% -14%;height:50%;rotate:-7deg;background:repeating-radial-gradient(ellipse at 38% 100%,transparent 0 13px,#77b8bd4f 14px,transparent 15px 21px);mask-image:linear-gradient(transparent,#000 45%);z-index:-1;transform:translateY(var(--tide,0%))}
 .endline{position:absolute;inset:auto 0 0;height:94px;font-size:14px}
@@ -167,7 +153,7 @@ h2 span,h2 em{color:var(--orange);font-style:normal}
   .action{margin-top:20px}
   .lab{height:220svh}
   .study{width:59vw}
-  .samples>div{border-radius:14px}
+  .quality-controls{font-size:13px;padding-block:11px}
 }
 @media(max-width:720px){
   :root{--pad:5.6vw}
@@ -178,7 +164,7 @@ h2 span,h2 em{color:var(--orange);font-style:normal}
   .intro{top:20%;padding:0 2vw}
   .hello{font-size:14px}
   h1{font-size:14.5vw;line-height:1.3;margin:10px 0 16px}
-  .intro p{font-size:clamp(12px,3.2vw,15px);letter-spacing:.045em}
+  .intro p{font-size:clamp(12px,3.3vw,15px);letter-spacing:.02em;text-wrap:balance}
   .sun{width:17vw;top:52%;left:72%}
   .birds{left:10%;top:43%}
   .sail{width:8.6vw}
@@ -207,9 +193,11 @@ h2 span,h2 em{color:var(--orange);font-style:normal}
   .project p{max-width:none}
   .project .small-label{font-size:10.5px}
   .project .action{padding:12px 20px;font-size:13px;margin-top:16px}
-  .atlas{top:100px;margin-top:14svh}
+  .compression{top:100px;margin-top:14svh}
   .drawing,.samples{width:100%;aspect-ratio:1.45;max-height:35svh}
-  .samples{gap:8px}.drawing{border-radius:15px}.image-notes{font-size:11px}
+  .samples,.drawing{border-radius:15px}.image-notes span,.image-label{font-size:11px;padding:3px 8px}
+  .samples{display:flex;flex-direction:column}.sample-view{flex:1}
+  .quality-controls{font-size:12px;padding-block:7px}.quality-controls output{font-size:14px}
   .lab-heading h2,h2{font-size:clamp(34px,9vw,49px)}
   .lab .tag{letter-spacing:.07em}
   .lab-tools{gap:6px}
@@ -217,11 +205,8 @@ h2 span,h2 em{color:var(--orange);font-style:normal}
   .lab-tools>span{font-size:12px;margin-right:4px}
   .study{width:81vw}.rail{gap:4.2vw}
   .study h3{font-size:16px}.study footer span{font-size:11px}
-  .poster{height:min(103vw,48svh);border-radius:18px}
-  .petals{width:104cqw;height:104cqw;left:21%;top:26%}
-  .bloom .poster span{font-size:15cqw;align-self:start}
-  .disc i{font-size:3cqw}
-  .dunes strong{font-size:13cqw}
+  .poster{height:min(80vw,36svh);border-radius:18px}
+  .lab-note,.study p{font-size:13px;line-height:1.65}
   .ending p{font-size:14px;max-width:20em;margin:18px auto 10px}
 }
 @media(max-width:385px){
@@ -232,10 +217,11 @@ h2 span,h2 em{color:var(--orange);font-style:normal}
 }
 @media(max-height:685px){
   .about{height:auto}.bio{height:auto;min-height:100svh;padding-block:90px 60px}
-  .project{position:relative;top:0}.atlas{margin-top:35px}
+  .project{position:relative;top:0}.compression{margin-top:35px}
 }
-@media(max-height:530px){
-  .lab{height:auto}.lab-frame{height:auto;padding-block:85px 55px}
+@media(max-height:740px) and (min-width:721px){.poster{height:34svh}.lab-note,.study p{font-size:13px}.lab-heading h2{font-size:44px}.lab .tag{margin-bottom:8px}}
+@media(max-height:610px){
+  .lab{height:auto}.lab-frame{height:auto;position:relative;padding-block:85px 55px}
   .rail{overflow-x:auto;scroll-snap-type:x mandatory}.study{scroll-snap-align:center}
   .poster{height:48vh}
 }
@@ -246,7 +232,7 @@ html.reduced .about,html.reduced .lab{height:auto}
 html.reduced .lab-frame{height:auto;padding-block:100px;position:relative}
 html.reduced .bio{position:relative;height:auto;min-height:90svh;padding-block:90px}
 html.reduced .project{position:relative;top:auto;transform:none!important}
-html.reduced .atlas{margin-top:40px}
+html.reduced .compression{margin-top:40px}
 html.reduced .rail{overflow-x:auto;scroll-snap-type:x mandatory}
 html.reduced .study{scroll-snap-align:center}
 html.reduced .story{opacity:1!important;transform:none!important}
@@ -264,11 +250,11 @@ html.reduced .story{opacity:1!important;transform:none!important}
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<a class="skip" href="#about">跳到自我介绍</a>
+<a class="skip" href="#about">跳到研究介绍</a>
 <header>
   <a class="logo" href="#home" aria-label="Tan Yuexuan，回到首页"><svg aria-hidden="true"><use href="#brand"/></svg><span>TYX</span></a>
   <nav aria-label="页面导航">
-    <a href="#about">关于我</a><a href="#work">作品</a><a href="#lab">动效实验</a><a href="#contact">联系</a>
+    <a href="#about">关于我</a><a href="#work">研究</a><a href="#lab">取证图谱</a><a href="#contact">交流</a>
   </nav>
   <a class="github" href="https://github.com/XuanYuetan" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#arrow"/></svg></a>
   <i id="progress"></i>
@@ -279,9 +265,9 @@ html.reduced .story{opacity:1!important;transform:none!important}
     <div class="sun" aria-hidden="true"></div>
     <canvas id="sky" aria-hidden="true"></canvas>
     <div class="intro">
-      <div class="hello"><i></i>你好，我是<i></i></div>
+      <div class="hello"><i></i>AI 鉴伪研究<i></i></div>
       <h1 id="heroTitle">Tan <em>Yuexuan</em></h1>
-      <p>用代码处理图像，也用它画一些会动的风景。</p>
+      <p>我研究如何识别 AI 生成的图像，找出被修改的区域。</p>
     </div>
     <div class="birds" aria-hidden="true">
       <svg viewBox="0 0 190 90" fill="none" stroke="currentColor" stroke-linecap="round">
@@ -303,8 +289,8 @@ html.reduced .story{opacity:1!important;transform:none!important}
     </div>
     <canvas id="shores" aria-hidden="true"></canvas>
     <div class="hero-edge">
-      <span class="small-label">TAN YUEXUAN <i></i> PORTFOLIO</span>
-      <a class="scroll-link" href="#about"><svg><use href="#down"/></svg>向下探索</a>
+      <span class="small-label">IMAGE <i></i> FORENSICS</span>
+      <a class="scroll-link" href="#about"><svg><use href="#down"/></svg>探索研究</a>
       <button class="motion" aria-label="暂停动态效果"><span class="motion-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="motion-label">动效开启</span></button>
     </div>
   </section>
@@ -315,65 +301,59 @@ html.reduced .story{opacity:1!important;transform:none!important}
         <canvas id="contours"></canvas>
         <span class="orbit-dot"></span>
         <span class="monogram">TY<em>X</em></span>
-        <span class="caption small-label">XUANYUETAN</span>
+        <span class="caption small-label">AI IMAGE DETECTION</span>
       </div>
       <div class="bio-copy">
-        <div class="tag">01 <i></i> ABOUT ME</div>
-        <h2>从一根线，<br>到一片<em>风景。</em></h2>
-        <p class="story">我是 Tan Yuexuan，在 GitHub 上叫 XuanYuetan。我喜欢研究图像里的小细节，比如怎样让程序把断开的线稿重新接上。</p>
-        <p class="story">做网页时，我也会留意这些细节。把远山和近树移动的速度错开一点，指尖轻轻一滑，平面的画就有了纵深。</p>
-        <a class="under" href="#work">看看我的作品 <svg><use href="#down"/></svg></a>
+        <div class="tag">01 <i></i> RESEARCH FOCUS</div>
+        <h2>一张图，<br>从何<em>而来？</em></h2>
+        <p class="story">我是 Tan Yuexuan，研究方向是 AI 鉴伪。面对一张图，我想弄清它是由相机拍摄、由 AI 生成，还是在拍摄后经过了局部修改。</p>
+        <p class="story">我尤其关注检测方法能否适应新的生成模型。如果训练时从未见过某个模型生成的图像，检测器还能从纹理和频率分布中找到可靠的线索吗？</p>
+        <a class="under" href="#work">探索研究方向 <svg><use href="#down"/></svg></a>
       </div>
     </div>
   </section>
 
   <section id="work" class="work">
     <div class="work-title reveal">
-      <div><div class="tag">02 <i></i> SELECTED WORK</div><h2>作品选集<span>.</span></h2></div>
-      <p>两种关于图像与交互的尝试</p>
+      <div><div class="tag">02 <i></i> RESEARCH QUESTIONS</div><h2>研究方向<span>.</span></h2></div>
+      <p>用一幅插画，演示两类鉴伪问题</p>
     </div>
     <div class="stack">
       <article class="project paper">
         <div class="project-copy">
-          <span class="small-label">01 / IMAGE PROCESSING</span>
-          <h3>线稿闭合</h3>
-          <p>一处细小的缺口，就可能让填色越过轮廓。我用 Python 和 OpenCV 处理线稿，再用 Flask 提供图像处理接口。</p>
-          <p class="hint">拖动分界线，看看补上缺口前后的示意图。</p>
-          <a class="action" href="https://github.com/XuanYuetan/DMT" target="_blank" rel="noopener noreferrer">查看 GitHub 源码 <svg><use href="#arrow"/></svg></a>
+          <span class="small-label">01 / MANIPULATION LOCALIZATION</span>
+          <h3>局部篡改定位</h3>
+          <p>湖上的帆船是后来添的。如果只给检测器看编辑后的图，它能沿着船帆和船身勾出改动的边界，同时保留原来的水波吗？</p>
+          <p class="hint">左右拖动对比插画。点击下方按钮，会用橙色标出两幅图中实际发生变化的像素。</p>
+          <button class="action" id="maskToggle" aria-pressed="false" aria-controls="maskScene"><span>标出改动区域</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></svg></button>
         </div>
         <div class="drawing">
-          <svg class="drawing-art" viewBox="0 0 500 380" aria-hidden="true">
-            <defs>
-              <g id="land" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="312" cy="122" r="53" fill="var(--solar,none)"/>
-                <path d="M35 253 152 96l91 113 82-65 132 108Z" fill="var(--peak,none)"/>
-                <path d="m118 143 22-7 13 16 12-21 24 11M290 172l15 6 19-12 18 10 14-6" fill="none"/>
-                <path d="M35 253 208 145l139 108Z" fill="var(--ridge,none)"/>
-                <path d="M58 253 99 174l42 79Zm-29 0 28-55 27 55Zm303 0 46-89 44 89Zm55 0 35-61 37 61Z" fill="var(--fir,none)"/>
-                <path d="M84 274h317m-289 18h94m18 0h97m-161 18h81m48-1h69m-135 18h52" fill="none"/>
-                <path d="M181 77q12-1 19 10 6-10 18-10m-1 30q9 0 14 7 5-8 13-9" fill="none"/>
-              </g>
-            </defs>
-            <use href="#land" stroke-dasharray="47 8 23 6 64 5"/>
-          </svg>
-          <div class="fixed-art"><svg class="drawing-art" viewBox="0 0 500 380" aria-hidden="true"><use href="#land"/></svg></div>
-          <span class="marker">↔</span>
-          <div class="image-notes"><span>断线</span><span>闭合与填色</span></div>
-          <input id="compare" type="range" min="0" max="100" value="43" aria-label="线稿前后对比位置">
+          <canvas id="baseScene" width="800" height="600" aria-label="编辑前的山湖插画"></canvas>
+          <canvas id="editedScene" width="800" height="600" aria-label="加入一艘帆船后的山湖插画"></canvas>
+          <canvas id="maskScene" width="800" height="600" aria-label="橙色标出新增的帆船与水面倒影" hidden></canvas>
+          <div class="image-notes"><span>编辑前</span><span>编辑后</span></div>
+          <span class="marker" aria-hidden="true">↔</span>
+          <input id="compare" type="range" min="0" max="100" value="39" aria-label="编辑前后对比位置">
         </div>
       </article>
-      <article class="project atlas">
+      <article class="project compression">
         <div class="project-copy">
-          <span class="small-label">02 / CREATIVE CODING</span>
-          <h3>前端效果图鉴</h3>
-          <p>我把常用的布局、导航和动效整理成 56 个小样，给它们标上中英文名称。两个效果摆在一起，区别就清楚了。</p>
-          <p class="hint">试试磁吸按钮、昼夜开关和流光文字。</p>
-          <a class="action" href="#lab">去动效实验室 <svg><use href="#down"/></svg></a>
+          <span class="small-label">02 / DETECTION ROBUSTNESS</span>
+          <h3>检测鲁棒性</h3>
+          <p>图片经过平台压缩，船帆边缘和远处的树梢都可能出现变化。怎样让检测模型区分压缩痕迹和生成痕迹，减少对真实照片的误判？</p>
+          <p class="hint">调低 JPEG 质量，再查看压缩前后的像素差。颜色越亮，变化越大。</p>
+          <button class="action" id="diffToggle" aria-pressed="false" aria-controls="compressedScene"><span>查看压缩差异</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8m-4-4v8"/></svg></button>
         </div>
         <div class="samples">
-          <div class="mag-field"><button class="magnet">Hover me <svg><use href="#arrow"/></svg></button></div>
-          <div class="switch-field"><button class="switch" role="switch" aria-label="切换昼夜" aria-checked="false"><i></i></button></div>
-          <div class="gradient-field"><span>Gradient</span></div>
+          <div class="sample-view">
+            <canvas id="compressedScene" width="800" height="600" aria-label="帆船插画的 JPEG 压缩预览"></canvas>
+            <span id="previewMode" class="image-label">压缩预览</span>
+          </div>
+          <div class="quality-controls">
+            <label for="quality">JPEG 质量</label>
+            <input id="quality" type="range" min="5" max="95" step="1" value="28">
+            <output for="quality" id="qualityValue">28</output>
+          </div>
         </div>
       </article>
     </div>
@@ -381,21 +361,25 @@ html.reduced .story{opacity:1!important;transform:none!important}
 
   <section id="lab" class="lab">
     <div class="lab-frame">
-      <div class="lab-heading"><div><div class="tag">03 <i></i> MOTION LAB</div><h2>动效实验<span>.</span></h2></div>
-        <div class="lab-tools"><span><b id="labPage">01</b> / 03</span><button class="prev" aria-label="上一个实验"><svg><use href="#down"/></svg></button><button class="next" aria-label="下一个实验"><svg><use href="#down"/></svg></button></div>
+      <div class="lab-heading"><div><div class="tag">03 <i></i> FORENSIC VIEWS</div><h2>取证图谱<span>.</span></h2></div>
+        <div class="lab-tools"><span><b id="labPage">01</b> / 03</span><button class="prev" aria-label="上一张图谱"><svg><use href="#down"/></svg></button><button class="next" aria-label="下一张图谱"><svg><use href="#down"/></svg></button></div>
       </div>
+      <p class="lab-note">从三个角度观察同一幅帆船插画。图中的特征可以提供分析线索，单凭这些特征无法判定图像真伪。</p>
       <div class="rail">
-        <article class="study bloom">
-          <div class="poster"><div class="petals"></div><span>Bloom.</span></div>
-          <footer><h3>旋转花序</h3><span>Rotational Symmetry</span></footer>
+        <article class="study">
+          <div class="poster"><canvas id="edges" aria-label="山脊、松林、帆船的亮度边缘图"></canvas></div>
+          <footer><h3>边缘强度</h3><span>Sobel Edges</span></footer>
+          <p>亮线标出明暗变化剧烈的地方。沿着船帆看，边缘的锐利程度和周围景物有什么不同？</p>
         </article>
-        <article class="study record">
-          <div class="poster"><div class="disc"><i>TYX</i></div></div>
-          <footer><h3>全息唱片</h3><span>Holographic Foil</span></footer>
+        <article class="study">
+          <div class="poster"><canvas id="residual" aria-label="每个像素的亮度和邻域均值之差"></canvas></div>
+          <footer><h3>高频残差</h3><span>High-Pass Residual</span></footer>
+          <p>把每个像素与周围 3 × 3 区域的平均亮度做比较。橙红表示偏亮，深蓝表示偏暗，细小的纹理由此显现。</p>
         </article>
-        <article class="study dunes">
-          <div class="poster"><i></i><i></i><i></i><i></i><i></i><i></i><strong>溯光</strong></div>
-          <footer><h3>层叠光影</h3><span>Parallax Layers</span></footer>
+        <article class="study">
+          <div class="poster spectrum"><canvas id="spectrum" aria-label="帆船插画中心方形区域的二维傅里叶幅度谱"></canvas></div>
+          <footer><h3>傅里叶幅度谱</h3><span>Fourier Spectrum</span></footer>
+          <p>取画面中央的方形区域，观察不同尺度的重复纹理。图心附近对应缓慢的明暗变化，越向外，变化越细密。</p>
         </article>
       </div>
       <div class="lab-line"><i></i></div>
@@ -404,9 +388,9 @@ html.reduced .story{opacity:1!important;transform:none!important}
 
   <section id="contact" class="contact">
     <div class="ending reveal">
-      <div class="tag">04 <i></i> GET IN TOUCH</div>
-      <h2>一起聊聊<span>.</span></h2>
-      <p>如果你也对图像和交互感兴趣，欢迎来 GitHub 找我。</p>
+      <div class="tag">04 <i></i> RESEARCH CONTACT</div>
+      <h2>研究交流<span>.</span></h2>
+      <p>如果你也在研究生成图像检测、篡改定位或跨模型泛化，欢迎到 GitHub 交流。</p>
       <a class="action" href="https://github.com/XuanYuetan" target="_blank" rel="noopener noreferrer">@XuanYuetan <svg><use href="#arrow"/></svg></a>
     </div>
     <div class="sea" aria-hidden="true"></div>
@@ -414,14 +398,14 @@ html.reduced .story{opacity:1!important;transform:none!important}
   </section>
 </main>
 <script>/* 逐层生成山脊、林线和水面。只有视口改变时重绘大图，滚动时移动各层。 */
-function landscape() {
+function landscape(sample = false) {
   const hero = document.querySelector('.hero');
-  const w = hero.clientWidth, h = hero.clientHeight;
-  const d = Math.min(devicePixelRatio || 1, 2, 2500 / w);
+  const w = sample ? 800 : hero.clientWidth, h = sample ? 900 : hero.clientHeight;
+  const d = sample ? 1 : Math.min(devicePixelRatio || 1, 2, 2500 / w);
   let seed = 7905;
   const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   function context(id) {
-    const canvas = document.getElementById(id);
+    const canvas = sample ? document.createElement('canvas') : document.getElementById(id);
     canvas.width = Math.round(w*d); canvas.height = Math.round(h*d);
     const c = canvas.getContext('2d');
     c.scale(d,d);
@@ -585,6 +569,224 @@ function landscape() {
   }
   tc.putImageData(data,0,0);
   shore.fillStyle=shore.createPattern(tile,'repeat');shore.fillRect(0,0,w,h);
+  if(sample) return [sky.canvas,land.canvas,lake.canvas,shore.canvas];
+}
+</script>
+<script>// 三种观察同一张图的方式。每种图使用独立的显示对比度。
+function renderSignals(source, edges, residual, spectrum) {
+  const w=source.width, h=source.height;
+  function pixels(canvas,width,height) {
+    canvas.width=width; canvas.height=height;
+    return canvas.getContext('2d');
+  }
+  function luma(ctx,width,height) {
+    const rgb=ctx.getImageData(0,0,width,height).data;
+    const y=new Float32Array(width*height);
+    for(let i=0, p=0;i<y.length;i++,p+=4)
+      y[i]=.2126*rgb[p]+.7152*rgb[p+1]+.0722*rgb[p+2];
+    return y;
+  }
+  function gradient(...colors) {
+    const table=new Uint8ClampedArray(1024);
+    for(let i=0;i<256;i++){
+      const t=i/255*(colors.length-1), k=Math.min(t|0,colors.length-2);
+      for(let c=0;c<3;c++) table[i*4+c]=colors[k][c]+(colors[k+1][c]-colors[k][c])*(t-k);
+      table[i*4+3]=255;
+    }
+    return new Uint32Array(table.buffer);
+  }
+  const sea=gradient([7,25,46],[15,95,117],[51,219,191],[255,247,207]);
+  const paper=gradient([10,44,76],[255,247,224],[232,74,37]);
+  const plum=gradient([18,9,40],[53,19,76],[168,49,107],[255,111,99],[255,218,144]);
+  const Y=luma(source.getContext('2d'),w,h);
+  const ec=pixels(edges,w,h), rc=pixels(residual,w,h);
+  const image=ec.createImageData(w,h), detail=rc.createImageData(w,h);
+  const edge=new Uint32Array(image.data.buffer), high=new Uint32Array(detail.data.buffer);
+  // 复制边界像素。Sobel 梯度取模，残差保留符号。
+  for(let y=0;y<h;y++){
+    const u=Math.max(0,y-1)*w, m=y*w, d=Math.min(h-1,y+1)*w;
+    for(let x=0;x<w;x++){
+      const l=Math.max(0,x-1), r=Math.min(w-1,x+1);
+      const a=Y[u+l], b=Y[u+x], c=Y[u+r], e=Y[m+l], f=Y[m+x], g=Y[m+r];
+      const j=Y[d+l], k=Y[d+x], z=Y[d+r];
+      const gx=c+2*g+z-a-2*e-j, gy=j+2*k+z-a-2*b-c;
+      const diff=f-(a+b+c+e+f+g+j+k+z)/9;
+      edge[m+x]=sea[Math.round(255*(1-Math.exp(-Math.sqrt(gx*gx+gy*gy)/52)))];
+      high[m+x]=paper[Math.round(127.5*(1+diff/(4+Math.abs(diff))))];
+    }
+  }
+  ec.putImageData(image,0,0);
+  rc.putImageData(detail,0,0);
+
+  // 中心裁方后缩放，去均值并施加可分离的二维 Hann 窗。
+  const n=512, side=Math.min(w,h), sc=pixels(spectrum,n,n);
+  sc.drawImage(source,(w-side)/2,(h-side)/2,side,side,0,0,n,n);
+  const re=luma(sc,n,n), im=new Float32Array(n*n);
+  const win=new Float32Array(n), rev=new Uint16Array(n);
+  const cos=new Float32Array(n/2), sin=new Float32Array(n/2);
+  let mean=0;
+  for(let i=0;i<re.length;i++) mean+=re[i];
+  mean/=re.length;
+  for(let i=0;i<n;i++){
+    win[i]=.5-.5*Math.cos(2*Math.PI*i/(n-1));
+    rev[i]=(rev[i>>1]>>1)+(i&1)*n/2;
+    if(i<n/2){cos[i]=Math.cos(2*Math.PI*i/n);sin[i]=-Math.sin(2*Math.PI*i/n)}
+  }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    const i=y*n+x;
+    re[i]=(re[i]-mean)*win[x]*win[y];
+  }
+  // 分别沿行、列做基 2 FFT，复用旋转因子和位反转表。
+  for(const step of [1,n]) for(let line=0;line<n;line++){
+    const start=step===1?line*n:line;
+    for(let i=0;i<n;i++) if(rev[i]>i){
+      const a=start+i*step, b=start+rev[i]*step, r=re[a], t=im[a];
+      re[a]=re[b]; im[a]=im[b]; re[b]=r; im[b]=t;
+    }
+    for(let size=2;size<=n;size*=2) for(let pos=0;pos<n;pos+=size){
+      for(let j=0;j<size/2;j++){
+        const a=start+(pos+j)*step, b=a+size/2*step, k=j*n/size;
+        const r=cos[k]*re[b]-sin[k]*im[b], t=cos[k]*im[b]+sin[k]*re[b];
+        re[b]=re[a]-r; im[b]=im[a]-t; re[a]+=r; im[a]+=t;
+      }
+    }
+  }
+  const freq=sc.createImageData(n,n), out=new Uint32Array(freq.data.buffer);
+  let sum=0;
+  for(let i=0;i<re.length;i++){
+    re[i]=Math.log1p(Math.sqrt(re[i]*re[i]+im[i]*im[i])/n);
+    sum+=re[i];
+  }
+  const scale=255/Math.max(1,4*sum/re.length);
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++)
+    out[(y^(n/2))*n+(x^(n/2))]=plum[Math.min(255,Math.round(re[y*n+x]*scale))];
+  sc.putImageData(freq,0,0);
+}
+</script>
+<script>// 用固定尺寸绘制两张插画。桌面与手机均使用同一组像素，避免窗口大小改变实验结果。
+function setupForensics() {
+  const base = $('#baseScene'), edited = $('#editedScene');
+  const {width:w, height:h} = base;
+  const a = base.getContext('2d'), b = edited.getContext('2d');
+  const gradient = a.createLinearGradient(0, 0, 0, h*.64);
+  gradient.addColorStop(0,'#b7d6e5');
+  gradient.addColorStop(.52,'#ffe5bd');
+  gradient.addColorStop(1,'#ffc18d');
+  a.fillStyle = gradient;
+  a.fillRect(0, 0, w, h);
+  a.fillStyle = '#fff9d5';
+  a.beginPath();
+  a.arc(566,132,64,0,Math.PI*2);
+  a.fill();
+  for (const layer of landscape(true)) a.drawImage(layer, 0, -300);
+  b.drawImage(base, 0, 0);
+  // 共用首屏船帆的矢量轮廓，让改动区域有明确、可复核的边界。
+  b.save();
+  b.translate(387,259);
+  b.scale(1.74,1.74);
+  const sailColor = b.createLinearGradient(7,0,42,0);
+  sailColor.addColorStop(0,'#ef5026');
+  sailColor.addColorStop(1,'#ffb54e');
+  for (const el of document.querySelectorAll('.sail svg path')) {
+    const shape = new Path2D(el.getAttribute('d'));
+    const fill = el.getAttribute('fill'), line = el.getAttribute('stroke');
+    if (fill) {
+      b.fillStyle=fill.startsWith('url') ? sailColor : fill;
+      b.fill(shape);
+    }
+    if (line) {
+      b.strokeStyle = line;
+      b.lineWidth = Number(el.getAttribute('stroke-width'));
+      b.globalAlpha = Number(el.getAttribute('opacity') || 1);
+      b.stroke(shape);
+    }
+  }
+  b.restore();
+
+  const original = a.getImageData(0,0,w,h).data;
+  const source = b.getImageData(0,0,w,h).data;
+  const mask = $('#maskScene'), maskContext = mask.getContext('2d');
+  const map = maskContext.createImageData(w,h);
+  for(let i=0;i<source.length;i+=4) {
+    const changed = original[i]!==source[i] || original[i+1]!==source[i+1] || original[i+2]!==source[i+2];
+    map.data[i] = changed ? 255 : 5+original[i]*.18;
+    map.data[i+1] = changed ? 128 : 24+original[i+1]*.28;
+    map.data[i+2] = changed ? 64 : 42+original[i+2]*.29;
+    map.data[i+3] = 255;
+  }
+  maskContext.putImageData(map,0,0);
+  const compare = $('#compare'), drawing = $('.drawing');
+  compare.oninput = () => {
+    drawing.style.setProperty('--pos',compare.value+'%');
+    compare.setAttribute('aria-valuetext','左侧编辑前占 '+compare.value+'%');
+  };
+  compare.oninput();
+  function toggle(button, on, off, change) {
+    button.onclick = () => {
+      const active = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed',String(active));
+      button.querySelector('span').textContent = active ? on : off;
+      change(active);
+    };
+  }
+  toggle($('#maskToggle'),'返回对比','标出改动区域',active=>{
+    drawing.classList.toggle('mask',active);
+    compare.hidden = active;
+    mask.hidden = !active;
+    $('.image-notes span').textContent = active?'改动区域 · 参考标注':'编辑前';
+  });
+
+  const output = $('#compressedScene'), result = output.getContext('2d');
+  const preview = document.createElement('canvas');
+  preview.width=w; preview.height=h;
+  const ctx=preview.getContext('2d',{willReadFrequently:true});
+  const quality=$('#quality'), mode=$('#previewMode');
+  let revision=0, timer, diff=false;
+  ctx.drawImage(edited,0,0);
+  result.drawImage(edited,0,0);
+  function showPreview() {
+    if (!diff) {
+      result.drawImage(preview,0,0);
+      return;
+    }
+    // 对 JPEG 解码前后的绝对 RGB 差值取均值，所有质量档共用同一显示比例。
+    const error = ctx.getImageData(0,0,w,h), rgb = error.data;
+    for(let i=0;i<rgb.length;i+=4) {
+      const magnitude=(Math.abs(rgb[i]-source[i])+Math.abs(rgb[i+1]-source[i+1])+Math.abs(rgb[i+2]-source[i+2]))/3;
+      const t = Math.min(1,magnitude/14);
+      rgb[i]=9+245*t;
+      rgb[i+1]=27+207*Math.pow(t,1.42);
+      rgb[i+2]=52+95*t;
+    }
+    result.putImageData(error,0,0);
+  }
+  toggle($('#diffToggle'),'返回压缩预览','查看压缩差异',active=>{
+    diff=active;
+    mode.textContent=active?'像素差异 · 放大显示':'压缩预览';
+    output.setAttribute('aria-label',active?'明亮区域表示压缩前后的像素差异较大':'帆船插画的 JPEG 压缩预览');
+    showPreview();
+  });
+  quality.oninput=()=>{
+    const ticket = ++revision;
+    $('#qualityValue').textContent=quality.value;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      const jpeg = new Image();
+      jpeg.onload=()=>{
+        if(ticket!==revision)return;
+        ctx.drawImage(jpeg,0,0);
+        showPreview();
+        output.dataset.quality=quality.value;
+      };
+      jpeg.onerror=()=>{
+        if(ticket===revision)mode.textContent='当前浏览器无法预览 JPEG';
+      };
+      jpeg.src=edited.toDataURL('image/jpeg',Number(quality.value)/100);
+    },45);
+  };
+  quality.oninput();
+  // 只在首次接近演示时计算，不在滚动过程中重复分析。
+  renderSignals(edited,$('#edges'),$('#residual'),$('#spectrum'));
 }
 </script>
 <script>const $ = q => document.querySelector(q);
@@ -597,14 +799,9 @@ let reduced = reducedQuery.matches;
 const sections = all('main>section');
 const header = $('header'), links=all('nav a'), stories=all('.story');
 const hero=$('#home'), title=$('.intro'), sun=$('.sun'), ranges=$('#ranges'), lake=$('#lake'), birds=$('.birds'), boat=$('.sail');
-const rail=$('.rail'), lab=$('#lab'), frame=$('.lab-frame'), studies=all('.study');
+const rail=$('.rail'), lab=$('#lab'), frame=$('.lab-frame');
 const map=$('#contours');
 let busy=false, redraw, orbitPhase=-1, trackPage=0;
-for(let i=0;i<12;i++) {
-  const el=document.createElement('i');
-  el.style.setProperty('--n',i);
-  $('.petals').append(el);
-}
 function contours(t) {
   const size=map.width;
   const ctx=map.getContext('2d');
@@ -627,7 +824,7 @@ function contours(t) {
   }
   ctx.restore();
 }
-const manual = () => reduced || matchMedia('(max-height:530px)').matches;
+const manual = () => reduced || matchMedia('(max-height:610px)').matches;
 function render() {
   busy=false;
   const y=window.scrollY, vh=innerHeight, total=root.scrollHeight-vh;
@@ -637,7 +834,7 @@ function render() {
   const trackFraction=manual()?clamp(rail.scrollLeft/track):clamp(-pos[3].top/Math.max(1,pos[3].height-frame.offsetHeight));
   const b=pos[1], bioP=reduced?1:clamp((vh*.75-b.top)/(b.height-vh*.28));
   const p=reduced?0:clamp(y/pos[0].height);
-  const stackPos=$('.atlas').getBoundingClientRect();
+  const stackPos=$('.compression').getBoundingClientRect();
   const cover=smooth((vh*.82-stackPos.top)/(vh*.60));
   header.classList.toggle('stuck',y>30);
   header.classList.toggle('dark',pos[1].top<34 && pos[2].top>34 || pos[4].top<34);
@@ -668,9 +865,8 @@ function render() {
   $('.paper').style.transform=reduced||vh<=685?'none':'scale('+(1-cover*.055)+')';
   if(pos[3].bottom>0 && pos[3].top<vh+20) {
     rail.style.transform=manual()?'none':'translate3d('+(-trackFraction*track)+'px,0,0)';
-    lab.style.setProperty('--turn',(reduced?0:trackFraction*145)+'deg');
-    lab.style.setProperty('--spin',(reduced?0:trackFraction*440)+'deg');
-    lab.style.setProperty('--depth',(reduced?0:15-trackFraction*16)+'%');
+    lab.style.setProperty('--scan',(trackFraction*1200-100)+'%');
+    lab.style.setProperty('--zoom',manual()?1:1+.05*Math.sin(trackFraction*Math.PI));
     lab.style.setProperty('--shift',trackFraction*200+'%');
     trackPage=Math.round(trackFraction*2);
     $('#labPage').textContent='0'+(trackPage+1);
@@ -710,21 +906,6 @@ $('.prev').onclick=()=>step(-1);
 $('.next').onclick=()=>step(1);
 $('.motion').onclick=()=>preference(!reduced);
 reducedQuery.addEventListener('change',()=>preference(reducedQuery.matches));
-$('#compare').oninput=e=>$('.drawing').style.setProperty('--pos',e.target.value+'%');
-$('.switch').onclick=e=>e.currentTarget.setAttribute('aria-checked',e.currentTarget.getAttribute('aria-checked')!=='true');
-const field=$('.mag-field'), magnet=$('.magnet');
-field.onpointermove=e=>{
-  if(reduced)return;
-  const box=field.getBoundingClientRect();
-  const x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2;
-  magnet.style.transform='translate('+x*.29+'px,'+y*.29+'px)';
-};
-field.onpointerleave=()=>magnet.style.transform='';
-magnet.onclick=()=>{
-  magnet.firstChild.textContent='Hello! ';
-  clearTimeout(magnet.timer);
-  magnet.timer=setTimeout(()=>{magnet.firstChild.textContent='Hover me '},1300);
-};
 const observer=new IntersectionObserver(entries=>{
   for (const e of entries) e.target.classList.toggle('visible',e.isIntersecting);
 },{threshold:.08});
@@ -733,6 +914,13 @@ window.addEventListener('scroll',schedule,{passive:true});
 rail.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',()=>{clearTimeout(redraw);redraw=setTimeout(paint,120);schedule()});
 preference(reduced);
+const loadLab=new IntersectionObserver(entries=>{
+  if(!entries.some(e=>e.isIntersecting)) return;
+  loadLab.disconnect();
+  setupForensics();
+},{rootMargin:'100% 0px'});
+loadLab.observe($('#work'));
+loadLab.observe(lab);
 </script>
 </body>
 </html>
