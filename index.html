@@ -2,574 +2,667 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tan Yuexuan · AI 鉴伪研究</title>
-<meta name="description" content="Tan Yuexuan 的 AI 鉴伪研究主页。聚焦 AI 生成图像检测、局部篡改定位与检测鲁棒性，通过交互实验观察图像中的取证线索。">
-<meta name="theme-color" content="#c6e0ed">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230c303a'/%3E%3Ccircle cx='26' cy='14' r='7' fill='%23ff9b6e'/%3E%3Cpath d='M4 28 14 14 24 28M19 28l7-8 9 8' fill='%23fcf6de'/%3E%3C/svg%3E">
-<style>:root{--ink:#102f3c;--deep:#0e2835;--cream:#f8f6ed;--orange:#f78051;--pad:max(6.1vw,(100vw - 1430px)/2);--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace;font:16px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--deep);scroll-behavior:smooth}
+<meta name="description" content="Tan Yuexuan 的研究主页。关注 AI 生成图像检测、局部篡改定位和跨模型泛化。用一艘红帆船对比图像编辑与 JPEG 压缩留下的痕迹。">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23faf9f5'/%3E%3Cpath d='M3 23L15 5v17zm15-9 9 9h-9z' fill='%23ac2e1c'/%3E%3Cpath d='M3 25h26l-4 3H7Z' fill='%23242523'/%3E%3C/svg%3E">
+<style>/*
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) Figtree-Italic[wght].ttf: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/* Keep OFL.txt with this file. */
+:root { --taste-gap-figtree: -0.01em; }
+.ts-title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 815;
+  letter-spacing: var(--taste-gap-figtree);
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("data:font/woff2;base64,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") format("woff2");
+}
+
+:root{
+  --paper:#faf9f5;--ink:#1b1d1c;--mute:#5d615e;--accent:#ab301e;--line:#d1d1ca;
+  --sans:"Figtree","PingFang SC","Microsoft YaHei",sans-serif;
+  --bar:clamp(72px,9vh,96px);--gutter:clamp(28px,6vw,112px);
+  background:var(--paper);color:var(--ink);font:16px/1.8 var(--sans);
+  scroll-padding-top:var(--bar);scroll-behavior:smooth
+}
 *{box-sizing:border-box}
-body,h1,h2,h3,p{margin:0}
-a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-button{font:inherit;border:none;cursor:pointer;padding:0;background:none}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff9b5e;outline-offset:5px}
-::selection{background:#ffbe99;color:var(--ink)}
-svg{width:1.2em;height:1.2em;flex:none;display:block}
-.defs{width:0;height:0;position:absolute}
-.skip{position:fixed;top:-100px;background:white;z-index:99}.skip:focus{top:8px;left:8px}
-header,.hero-edge,.endline,.work-title,.lab-heading{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--pad)}
-header{position:fixed;inset:0 0 auto;height:86px;z-index:12;transition:height .35s,background .35s,color .35s,box-shadow .35s}
-header.stuck{background:#f8f6edeb;backdrop-filter:blur(18px);height:68px;box-shadow:0 1px 0 #122d3915}
-header.dark{color:var(--cream);background:#0e2835d9;box-shadow:0 1px 0 #ffffff16}
-#progress{position:absolute;bottom:0;left:0;width:100%;height:2px;transform:scaleX(var(--read,0));transform-origin:left;background:var(--orange)}
-.logo,.github,.scroll-link,.motion,.under,.action,.tag,.hello,.small-label,.lab-tools,.endline a{display:inline-flex;align-items:center;gap:10px}
-.logo{font-size:22px;line-height:1;font-weight:800;letter-spacing:-1px;gap:8px}
-.logo svg{width:40px;height:35px}
-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:clamp(20px,3.6vw,60px);white-space:nowrap}
-nav a{font-size:14px;line-height:32px;position:relative;font-weight:500}
-nav a::after{content:"";position:absolute;bottom:-3px;left:calc(50% - 2.5px);width:5px;height:5px;background:var(--orange);border-radius:50%;transform:scale(0);transition:.25s}
-nav a:is(:hover,[aria-current])::after{transform:scale(1)}
-.github,.action{padding:10px 21px;border:1px solid #143a4880;border-radius:99px;line-height:1.3;font-size:14px;font-weight:600;transition:background .25s,color .25s,transform .25s}
-.dark .github{border-color:#fffffc75}
-.github:hover{background:var(--ink);color:white}
-.dark .github:hover{background:var(--cream);color:var(--deep)}
-.action:hover{transform:translateY(-3px)}
-.action svg,.github svg,.under svg{transition:transform .25s}
-.action:hover svg,.github:hover svg{transform:translate(2px,-2px)}
-.hero{height:100svh;min-height:620px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#aed3e6 0,#d9e5e4 34%,#ffe5c3 57%,#fbad7c 75%,#387286)}
-.horizon{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 61%,#fff5beaa 0,#ffd7a330 26%,transparent 62%);pointer-events:none}
-.sun{position:absolute;top:50%;left:73.5%;translate:-50% -50%;width:min(10vw,15vh);aspect-ratio:1;border-radius:50%;background:linear-gradient(#fffbe0,#ffcd89);box-shadow:0 0 45px #ffde92,0 0 100px 22px #ffd1a5b5}
-.hero canvas,.intro,.birds,.sail{position:absolute;pointer-events:none}
-.hero canvas{width:100%;height:100%;inset:0}
-.intro{inset:clamp(112px,17.5svh,20svh) 0 auto;text-align:center}
-.hello,.tag,.small-label{line-height:1.4}
-.hello{font-size:clamp(14px,1.18vw,20px);letter-spacing:.28em;font-weight:500;gap:18px}
-.hello i{width:35px;height:1px;background:currentColor;opacity:.65}
-h1{font:normal clamp(90px,11.4vw,20svh)/1.1 var(--serif);letter-spacing:-.078em;padding-right:.06em;margin:.025em 0 .12em;animation:enter .9s ease-out both}
-h1 em{font-weight:400;letter-spacing:-.05em}
-.intro p{font-size:clamp(15px,1.24vw,22px);letter-spacing:.12em;animation:enter .9s .16s backwards}
-.birds{left:13%;top:41%;color:#1b3540;animation:float 12s ease-in-out infinite alternate}
-.birds svg{width:clamp(86px,11vw,218px);height:auto}
-.sail{width:clamp(36px,4.2vw,7vh);bottom:16%;left:53%;transform-origin:50% 90%;animation:bob 4s ease-in-out infinite alternate}
-.sail svg{width:100%;height:auto}
-@keyframes bob{0%{rotate:-2deg;translate:-1px 0}100%{rotate:3deg;translate:4px -3px}}
-@keyframes float{to{translate:26% -12%}}
-.hero-edge{position:absolute;inset:auto 0 0;color:#fdf8ea;height:100px;font-size:13px;background:linear-gradient(transparent,#0e28353d)}
-.small-label,.tag,.lab-tools>span{font:12px/1.45 var(--mono);letter-spacing:.105em}
-.small-label i,.tag i{width:30px;height:1px;background:currentColor}
-.scroll-link{position:absolute;left:50%;transform:translateX(-50%);gap:12px;letter-spacing:.12em}
-.scroll-link svg{width:20px;height:24px;animation:point 1.8s infinite}
-.motion{font-size:13px;gap:12px;letter-spacing:.08em}
-.motion-wave{height:23px;display:flex;align-items:center;gap:3px}
-.motion-wave i{background:currentColor;border-radius:10px;width:2px;height:8px;animation:beat 1.1s ease-in-out infinite alternate}
-.motion-wave i:nth-child(2){height:15px;animation-delay:-.7s}.motion-wave i:nth-child(3){height:22px;animation-delay:-.3s}.motion-wave i:nth-child(4){height:14px;animation-delay:-.8s}.motion-wave i:nth-child(5){height:8px;animation-delay:-.4s}
-@keyframes beat{100%{transform:scaleY(.36)}}
-@keyframes point{50%{transform:translateY(6px)}}
-@keyframes enter{from{opacity:0;transform:translateY(24px)}}
-h2{font-size:clamp(48px,5.3vw,94px);line-height:1.18;letter-spacing:-.055em}
-h2 span,h2 em{color:var(--orange);font-style:normal}
-.tag{margin-bottom:26px;letter-spacing:.17em;font-weight:600}
-.tag i{background:var(--orange)}
-.about{height:165svh;background:var(--deep);color:var(--cream);position:relative}
-.bio{position:sticky;top:0;display:grid;grid-template-columns:51% 43%;justify-content:space-between;align-items:center;height:100svh;min-height:610px;padding:70px var(--pad) 0;overflow:hidden}
-.orbit{width:min(100%,72vh);aspect-ratio:1;position:relative;display:grid;place-items:center}
-#contours{position:absolute;width:100%;height:100%;inset:0}
-.orbit-dot{position:absolute;inset:11%;rotate:var(--orbit,0deg);border-radius:50%;border:1px solid #fff2}
-.orbit-dot::before{content:"";position:absolute;left:16.6%;top:12%;width:5%;aspect-ratio:1;border-radius:50%;background:#ff9c6b;box-shadow:0 0 36px #ff8944}
-.monogram{font:normal clamp(60px,8vw,135px)/1 var(--serif);letter-spacing:-.065em;transform:translateX(-.06em)}
-.orbit .caption{position:absolute;bottom:0;opacity:.74}
-.bio-copy{max-width:550px}
-.bio-copy h2{margin-bottom:32px}
-.story{color:#ccdadc;font-size:clamp(16px,1.18vw,21px);line-height:1.95;margin-top:16px}
-.under{padding-bottom:6px;border-bottom:1px solid #ffffff85;font-size:15px;margin-top:30px}
-.under:hover svg{transform:translateY(4px)}
-.work{background:var(--cream);position:relative;padding:clamp(94px,14svh,160px) 0 13svh}
-.work-title,.lab-heading{align-items:end}
-.work-title p{color:#55727a;align-self:flex-end;margin-bottom:.36em}
-.stack{width:calc(100% - 2 * var(--pad));margin:62px auto 0}
-.project{display:grid;grid-template-columns:42% 54%;align-items:center;justify-content:space-between;border-radius:32px;padding:clamp(32px,4.3vw,78px);min-height:min(63vh,650px);position:sticky;top:max(96px,16svh);overflow:hidden;transform-origin:50% 0}
-.paper{background:#ebdfca;box-shadow:0 20px 38px -30px #43382670}
-.compression{margin-top:21svh;top:max(118px,19svh);background:#c5dbe8;box-shadow:0 -12px 60px #0b28351c}
-.project h3{font-size:clamp(36px,3.8vw,67px);line-height:1.22;letter-spacing:-.05em;margin:26px 0 20px}
-.project p{font-size:clamp(15px,1.22vw,20px);line-height:1.85;max-width:27em}
-.project .hint{font-size:14px;opacity:.76;margin-top:15px}
-.action{background:var(--ink);color:white;border-color:var(--ink);gap:20px;margin-top:34px;padding:15px 24px}
-.drawing,.samples{position:relative;overflow:hidden;border-radius:20px;background:#fdf9ee}
-.drawing{--pos:39%;aspect-ratio:4/3;color:#1b2f38}
-.drawing canvas,.drawing input,.sample-view canvas{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+body,h1,h2,h3,p,figure{margin:0}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+button:disabled{opacity:.27;cursor:default}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+::selection{background:#f2b9a8;color:#171c1c}
+canvas{display:block;width:100%;height:auto}
+svg{display:block;width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.defs{position:absolute;height:0;width:0}
+.skip{position:fixed;left:15px;top:-100px;background:white;z-index:12;padding:8px}
+.skip:focus{top:12px}
+.wrap{margin-inline:auto;width:min(100% - 2 * var(--gutter),1480px)}
+header{position:sticky;top:0;background:var(--paper);z-index:8}
+.header-in,.nav,.nav a,.brand,.motion,.read,.ts-button,.gallery-nav,.footline,.footline a,.profile{display:flex;align-items:center}
+.header-in{height:var(--bar);gap:3vw}
+.brand{gap:12px;font-size:17px;font-weight:650;letter-spacing:.05em}
+.brand svg{width:27px;height:27px}
+.nav{margin-left:auto;gap:clamp(22px,3.2vw,66px)}
+.nav a{height:44px;gap:4px;font-size:15px;font-weight:500;position:relative}
+.nav a:last-of-type{font-size:17px}
+.nav a svg{width:15px}
+.nav [aria-current]{color:var(--accent)}
+.motion{height:42px;width:42px;margin-right:-10px;justify-content:center}
+.motion svg{width:19px;height:19px;stroke-width:2.5}
+.motion[aria-pressed=true] .play,.motion[aria-pressed=false] .pause{display:none}
+.motion[aria-pressed=false] .play{fill:currentColor}
+.hero{display:grid;grid-template-columns:41.5% 56%;column-gap:2.5%;align-items:center;
+  min-height:calc(93svh - var(--bar));padding-block:clamp(40px,5.2vw,104px) clamp(60px,7vw,106px)}
+.intro{padding-bottom:1vw}
+h1.ts-title{font-size:clamp(74px,8.6vw,149px);font-weight:565;letter-spacing:-.052em;line-height:.94;margin-left:-.044em}
+h1 span{display:block}
+.intro p{max-width:min(87%,22em);font-size:clamp(16px,1.27vw,21px);line-height:1.95;margin-top:clamp(32px,3.25vw,70px);text-wrap:pretty;letter-spacing:.02em}
+.intro p,.note .lead{text-wrap:balance}
+.read{margin-top:clamp(36px,5vw,110px);gap:12px;max-width:max-content;font-size:15px;height:44px}
+.read svg{transform:rotate(90deg);width:22px;height:22px;color:var(--accent)}
+.folio{align-self:center}
+.drawing{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:1.2;background:#e5e5df;--pos:33%}
+.print,.print canvas,.drawing input{position:absolute;inset:0;width:100%;height:100%}
 #editedScene{clip-path:inset(0 0 0 var(--pos))}
-.marker{position:absolute;left:var(--pos);top:50%;translate:-50% -50%;width:43px;height:43px;background:white;border-radius:50%;box-shadow:0 2px 12px #0002;display:grid;place-items:center;font:22px Arial}
-.marker::before{content:"";position:absolute;bottom:100%;height:100vh;width:2px;background:#fffc;box-shadow:0 calc(100vh + 43px) #fffc}
+.marker{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:42px;height:42px;display:grid;place-items:center;background:var(--paper);border-radius:50%;box-shadow:0 2px 15px #2222}
+.marker:before,.marker:after{position:absolute;width:1.5px;height:1100px;content:"";background:#fff;box-shadow:0 0 2px #1113}
+.marker:before{bottom:100%}.marker:after{top:100%}
+.marker svg{width:25px;height:24px;stroke-width:1.7}
 .drawing input{opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
-.drawing:focus-within .marker{outline:2px solid var(--orange)}
-.image-notes{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:4%}
-.image-notes span,.image-label{font-size:13px;padding:5px 12px;background:#0e2835db;color:white;letter-spacing:.08em;border-radius:6px}
-.drawing.mask .marker,.drawing.mask .image-notes span+span{display:none}
-.action[aria-pressed=true]{background:#f9f9ef;color:var(--ink)}
-.sample-view{position:relative;aspect-ratio:1.62;overflow:hidden;background:#1d3d4a}
-.sample-view canvas{object-position:center 64%}
-.image-label{position:absolute;left:4%;top:6%}
-.quality-controls{padding:17px 5%;display:flex;align-items:center;gap:5%;font-size:14px;font-weight:600}
-.quality-controls input{flex:1;min-width:0;height:26px;accent-color:var(--ink);cursor:pointer}
-.quality-controls output{font:bold 16px var(--mono);min-width:2ch;text-align:right}
-.lab{position:relative;height:245svh;background:#f8f6ed}
-.lab-frame{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:6svh}
-.lab-tools{gap:12px}
-.lab-tools>span{margin-right:16px;font-size:14px}
-.lab-tools button{height:46px;width:46px;border-radius:50%;border:1px solid #102f3c55;display:grid;place-items:center;transition:.22s}
-.lab-tools button:not(:disabled):hover{color:white;background:var(--ink)}
-.lab-tools button:disabled{opacity:.3;cursor:default}
-.prev svg{rotate:90deg}.next svg{rotate:-90deg}
-.rail{display:flex;gap:2.6vw;margin:clamp(18px,3.2svh,50px) var(--pad) 3svh;will-change:transform}
-.study{flex:none;width:clamp(430px,47vw,max(840px,38vw))}
-.poster{height:clamp(240px,43svh,670px);border-radius:24px;display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;container-type:size}
-.study footer{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 0}
-.study h3{font-size:21px}
-.study footer span{font:14px var(--mono);opacity:.7}
-.lab-note{font-size:15px;margin:14px var(--pad) 0;color:#47616c}
-.study p{font-size:15px;line-height:1.75;color:#47616c;margin:9px 2px 0;max-width:40em}
-.poster canvas{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:center 65%;transform:scale(var(--zoom,1))}
-.poster.spectrum{background:#140e2c}
-.spectrum canvas{object-position:center;object-fit:cover}
-.poster::after{content:"";pointer-events:none;position:absolute;inset:0 auto 0 0;width:10%;transform:translateX(var(--scan,-100%));background:linear-gradient(90deg,transparent,#fff2);border-right:1px solid #fffa}
-.reduced .poster::after{display:none}
-.lab-line{height:2px;margin-inline:var(--pad);background:#102f3c1c;overflow:hidden}
-.lab-line i{display:block;height:100%;width:33.33%;background:var(--orange);transform:translateX(var(--shift,0%))}
-.contact{min-height:92svh;position:relative;overflow:hidden;background:#102f3c;color:var(--cream);display:grid;place-items:center;text-align:center;isolation:isolate;padding:105px 24px 150px}
-.ending h2{font-size:clamp(60px,9vw,155px)}
-.ending p{margin:20px auto 0;color:#d2e0de;max-width:29em;line-height:1.95;text-wrap:balance}
-.ending .action{background:var(--cream);color:var(--ink);padding:17px 28px}
-.sea{position:absolute;inset:auto -25% -14%;height:50%;rotate:-7deg;background:repeating-radial-gradient(ellipse at 38% 100%,transparent 0 13px,#77b8bd4f 14px,transparent 15px 21px);mask-image:linear-gradient(transparent,#000 45%);z-index:-1;transform:translateY(var(--tide,0%))}
-.endline{position:absolute;inset:auto 0 0;height:94px;font-size:14px}
-.endline svg{rotate:180deg}
-.js .reveal{opacity:0;transform:translateY(35px);transition:opacity .7s,transform .8s}
-.js .reveal.visible{opacity:1;transform:none}
-@media(max-width:950px){
-  :root{--pad:5vw}
-  .hero{min-height:560px}
-  .bio{grid-template-columns:41% 54%}
-  .project{min-height:0;padding:30px;border-radius:25px}
-  .project h3{font-size:32px;margin:14px 0}.project p{font-size:14px}.project .hint{font-size:12px;margin-top:8px}
-  .action{margin-top:20px}
-  .lab{height:220svh}
-  .study{width:59vw}
-  .quality-controls{font-size:13px;padding-block:11px}
+#compare::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1px;height:100%}
+#compare{-webkit-appearance:none;appearance:none}
+.drawing:focus-within .marker{outline:2px solid var(--accent);outline-offset:2px}
+.drawing.mask .marker{display:none}
+figcaption{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--mute);line-height:1.55;gap:10px;margin-top:13px}
+.ts-button{gap:8px;color:var(--ink);font-size:14px;white-space:nowrap;min-height:42px}
+.ts-button svg{width:19px;height:19px}
+.ts-button[aria-pressed=true]{color:var(--accent)}
+.folio figcaption{margin-top:8px}
+h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.35}
+h2{font-size:clamp(34px,3.2vw,52px)}
+h3{font-size:clamp(21px,1.82vw,30px)}
+.about,.reading,.exp-grid,.detail{display:grid;grid-template-columns:34% 62%;column-gap:4%}
+.about,.reading{padding-block:clamp(76px,8.2vw,150px)}
+.about{border-top:1px solid var(--line)}
+.note{max-width:42em}
+.note p,.exp-info p,.detail p,.study p{line-height:2;font-size:clamp(16px,1.2vw,19px);text-wrap:pretty}
+.note .lead{font-size:clamp(22px,2vw,32px);font-weight:500;line-height:1.5}
+.note p+p,.study p,.exp-info p,.detail p{margin-top:1.2em}
+.strip{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35vw;margin-top:3.6vw}
+.strip canvas{background:#dbdcd6}
+.strip figcaption{margin-top:8px}
+.experiment{background:#e8ebe8}
+.exp-grid,.lab{padding-block:clamp(75px,7.4vw,136px)}
+.exp-info{padding-top:2vw;max-width:27em}
+.exp-info p,.detail p{max-width:22em}
+.quality{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;margin:clamp(20px,3.2vw,58px) 0 12px;max-width:23em}
+.quality label{font-size:16px;font-weight:550}
+.quality output{font:550 24px var(--sans);font-variant-numeric:tabular-nums}
+.quality input{grid-column:1/-1;accent-color:var(--accent);height:32px;width:100%;margin:0;cursor:pointer;background:transparent}
+.inspect{position:relative;cursor:crosshair}
+#region{position:absolute;width:20%;height:17.25%;border:1.5px solid white;outline:1px solid #181a1c;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #2226 inset;cursor:move;touch-action:none}
+#region:focus-visible{outline:3px solid var(--accent)}
+#diffToggle{font-size:16px;min-height:45px;border-bottom:1px solid currentColor}
+.detail{grid-column:1/-1;margin-top:clamp(40px,5vw,94px);align-items:start}
+.detail figcaption span{width:calc(50% - 4px)}
+.lab{padding-bottom:0}
+.viewer{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(28px,3.4vw,58px)}
+.gallery-nav{gap:12px;font-size:17px;font-variant-numeric:tabular-nums}
+.gallery-nav button{width:44px;height:44px;display:grid;place-items:center}
+.gallery-nav svg{width:26px;height:26px}
+.prev svg,.footline svg{transform:rotate(180deg)}
+.gallery-nav b{font-weight:550}
+#gallery{touch-action:pan-y}
+.study{display:grid;grid-template-columns:62% 30%;gap:6%;align-items:center;justify-content:space-between}
+.study canvas{aspect-ratio:1.2;object-fit:contain}
+#spectrum{background:#171717}
+.study span{display:block;color:var(--mute);font-size:17px;margin:6px 0 2.2em}
+.caveat{margin-top:14px;color:var(--mute);font-size:14px}
+.reading{margin-top:clamp(56px,7vw,112px);border-top:1px solid var(--line)}
+.reading a{display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:clamp(18px,1.6vw,26px);line-height:1.55}
+.reading small{display:block;font-size:15px;color:var(--mute);margin-top:5px}
+.reading a+a{border-top:1px solid var(--line);padding-top:27px;margin-top:27px}
+footer{background:#202421;color:var(--paper);padding:clamp(65px,7vw,135px) 0 34px}
+footer h2{font-size:18px;font-weight:450;letter-spacing:.05em}
+.profile{gap:18px;font-size:clamp(32px,5.2vw,86px);letter-spacing:-.045em;font-weight:500;width:fit-content}
+.profile svg{width:.65em}
+.footline{margin-top:clamp(48px,7.5vw,100px);justify-content:space-between;color:#c5c9c5;font-size:14px}
+.footline a{gap:10px}.footline svg{transform:rotate(-90deg)}
+@media(hover:hover){
+  .nav a:hover,.ts-button:hover,.motion:hover,.reading a:hover,.gallery-nav button:not(:disabled):hover,.read:hover{color:var(--accent)}
+  .profile:hover,.footline a:hover{color:#f89678}
 }
-@media(max-width:720px){
-  :root{--pad:5.6vw}
-  header,header.stuck{height:62px}
-  .logo span{display:none}.logo svg{height:28px;width:35px}
-  .github{padding:7px 11px;font-size:12px;gap:4px}
-  nav{gap:4.3vw;left:45%}nav a{font-size:13px}
-  .intro{top:20%;padding:0 2vw}
-  .hello{font-size:14px}
-  h1{font-size:14.5vw;line-height:1.3;margin:10px 0 16px}
-  .intro p{font-size:clamp(12px,3.3vw,15px);letter-spacing:.02em;text-wrap:balance}
-  .sun{width:17vw;top:52%;left:72%}
-  .birds{left:10%;top:43%}
-  .sail{width:8.6vw}
-  .hero-edge{height:80px;font-size:12px}
-  .hero-edge .small-label{font-size:10px;letter-spacing:.05em;max-width:66px;line-height:1.25}
-  .hero-edge .small-label i{display:none}
-  .hero-edge .small-label{display:block}
-  .motion{font-size:12px;gap:7px}
-  .motion-wave{scale:.82}
-  .scroll-link{gap:6px}
-  .bio{display:flex;flex-direction:column;justify-content:center;padding:56px var(--pad) 22px;gap:4svh;min-height:0}
-  .orbit{width:min(47vw,27svh)}
-  .monogram{font-size:13vw}
-  .orbit .caption{display:none}
-  .bio-copy{width:100%;max-width:460px}
-  .tag{margin-bottom:15px;font-size:11px}
-  .bio-copy h2{font-size:clamp(34px,5.9svh,47px);margin-bottom:18px}
-  .story{font-size:15px;line-height:1.8;margin-top:10px}
-  .under{margin-top:20px;font-size:14px}
-  .work{padding:90px 0 60px}
-  .work-title p{display:none}
-  .stack{margin-top:34px}
-  .project{display:flex;align-items:stretch;flex-direction:column-reverse;gap:22px;padding:18px;border-radius:22px;top:80px}
-  .project-copy{padding:0 6px 8px}
-  .project h3{margin:8px 0;font-size:28px}
-  .project p{max-width:none}
-  .project .small-label{font-size:10.5px}
-  .project .action{padding:12px 20px;font-size:13px;margin-top:16px}
-  .compression{top:100px;margin-top:14svh}
-  .drawing,.samples{width:100%;aspect-ratio:1.45;max-height:35svh}
-  .samples,.drawing{border-radius:15px}.image-notes span,.image-label{font-size:11px;padding:3px 8px}
-  .samples{display:flex;flex-direction:column}.sample-view{flex:1}
-  .quality-controls{font-size:12px;padding-block:7px}.quality-controls output{font-size:14px}
-  .lab-heading h2,h2{font-size:clamp(34px,9vw,49px)}
-  .lab .tag{letter-spacing:.07em}
-  .lab-tools{gap:6px}
-  .lab-tools button{width:36px;height:36px}
-  .lab-tools>span{font-size:12px;margin-right:4px}
-  .study{width:81vw}.rail{gap:4.2vw}
-  .study h3{font-size:16px}.study footer span{font-size:11px}
-  .poster{height:min(80vw,36svh);border-radius:18px}
-  .lab-note,.study p{font-size:13px;line-height:1.65}
-  .ending p{font-size:14px;max-width:20em;margin:18px auto 10px}
+@media(min-width:961px) and (min-height:720px){
+ .exp-info{position:sticky;top:calc(var(--bar) + 2.5vw);align-self:start}
 }
-@media(max-width:385px){
-  nav{gap:3vw;left:44%}nav a{font-size:12px}
-  .github{padding:6px 8px}
-  .lab-tools>span{display:none}
-  .story{font-size:14px}
+@media(min-width:901px) and (max-height:750px){
+ .hero{padding-block:32px 52px}.folio{width:min(100%,88svh);justify-self:end}
 }
-@media(max-height:685px){
-  .about{height:auto}.bio{height:auto;min-height:100svh;padding-block:90px 60px}
-  .project{position:relative;top:0}.compression{margin-top:35px}
+@media(max-width:960px){
+ :root{--gutter:4.8vw}
+ h1.ts-title{font-size:9vw}
+ .intro p{max-width:93%;margin-top:26px}
+ .read{margin-top:22px}.hero{min-height:auto;padding-block:68px 84px}
+ .about,.reading,.exp-grid,.detail{grid-template-columns:35% 60%;gap:5%}
+ .study{grid-template-columns:56% 39%;gap:5%}.study span{margin-bottom:18px}
+ .exp-info{padding:0}.exp-info p,.detail p,.study p{font-size:15px}
 }
-@media(max-height:740px) and (min-width:721px){.poster{height:34svh}.lab-note,.study p{font-size:13px}.lab-heading h2{font-size:44px}.lab .tag{margin-bottom:8px}}
-@media(max-height:610px){
-  .lab{height:auto}.lab-frame{height:auto;position:relative;padding-block:85px 55px}
-  .rail{overflow-x:auto;scroll-snap-type:x mandatory}.study{scroll-snap-align:center}
-  .poster{height:48vh}
+@media(max-width:740px){
+ :root{--bar:65px;--gutter:5.7vw}
+ .header-in{gap:4.2vw}.brand svg{width:24px}.brand span{display:none}
+ .nav{gap:4.8vw}.nav a,.nav a:last-of-type{font-size:14px}
+ .motion{width:32px;margin-right:-7px}
+ .hero{display:flex;flex-direction:column;padding-block:19px 56px;align-items:stretch;gap:30px}
+ .folio{width:100%;order:-1}
+ .marker{width:36px;height:36px}
+ .intro{padding:0}
+ h1.ts-title{display:flex;gap:.23em;font-size:clamp(42px,12.7vw,80px);letter-spacing:-.045em;line-height:1}
+ .intro p{max-width:29em;font-size:16px;line-height:1.85;margin-top:17px}
+ .read{margin-top:15px;font-size:14px}
+ figcaption,.ts-button,.caveat,.strip figcaption{font-size:13px}
+ .folio figcaption{margin-top:2px}
+ .about,.reading,.exp-grid,.detail,.study{display:block}
+ .about,.exp-grid,.lab,.reading{padding-block:54px}
+ h2{font-size:30px}.note,.reading>div,.samples,.detail figure{margin-top:25px}
+ .note p,.detail p,.study p,.exp-info p{font-size:15px;line-height:1.9}
+ .note .lead{font-size:19px}
+ .strip{margin-top:28px;gap:8px}
+ .strip figcaption{font-size:12px}
+ .exp-info,.exp-info p,.detail p,.quality{max-width:none}
+ .exp-info p,.detail p{margin-top:11px}
+ .quality{margin:20px 0 6px}.quality output{font-size:21px}
+ #diffToggle{font-size:14px;min-height:37px}
+ .viewer{margin-bottom:21px}.gallery-nav{gap:3px;margin-right:-8px;font-size:15px}
+ .study h3{display:inline}.study span{display:inline;margin-left:14px;font-size:15px}
+ .study>div{margin-top:23px;min-height:148px}.study p{margin-top:12px}
+ .lab{padding-bottom:0}.reading a{font-size:17px}.reading small{font-size:14px}
+ .profile{gap:9px;font-size:8vw;margin-top:12px}
+ .footline{font-size:13px}
 }
-html.reduced{scroll-behavior:auto}
-html.reduced *,html.reduced *::after,html.reduced *::before{animation:none!important;transition:none!important}
-html.reduced .reveal{opacity:1;transform:none}
-html.reduced .about,html.reduced .lab{height:auto}
-html.reduced .lab-frame{height:auto;padding-block:100px;position:relative}
-html.reduced .bio{position:relative;height:auto;min-height:90svh;padding-block:90px}
-html.reduced .project{position:relative;top:auto;transform:none!important}
-html.reduced .compression{margin-top:40px}
-html.reduced .rail{overflow-x:auto;scroll-snap-type:x mandatory}
-html.reduced .study{scroll-snap-align:center}
-html.reduced .story{opacity:1!important;transform:none!important}
+@media(max-width:360px){.nav{gap:3.5vw}.nav a{font-size:13px}.hero{gap:20px}.ts-button,figcaption{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html:not(.animate){scroll-behavior:auto}}
+html.reduced{scroll-behavior:auto}
+html.animate .art-in{animation:appear .48s ease-out both}
+@keyframes appear{from{opacity:.35;transform:translateY(8px)}}
+html.animate .strip div{transform:translateY(var(--offset,0px))}
+html.animate .strip div:nth-child(2){transform:translateY(calc(var(--offset,0px)*1.65))}
+html.animate .strip div:nth-child(3){transform:translateY(calc(var(--offset,0px)*2.3))}
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="brand" viewBox="0 0 50 40">
-    <circle cx="33" cy="11" r="8" fill="#fa784b"/>
-    <path d="M2 29 17 7l14 22H2Zm26 0 9-13 11 13Z" fill="currentColor"/>
-    <path d="M5 34h39m-30 4h20" fill="none" stroke="currentColor" stroke-width="2"/>
-  </symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="external" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" /></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.25"/></symbol>
 </svg>
-<a class="skip" href="#about">跳到研究介绍</a>
+<a class="skip" href="#home">跳到正文</a>
 <header>
-  <a class="logo" href="#home" aria-label="Tan Yuexuan，回到首页"><svg aria-hidden="true"><use href="#brand"/></svg><span>TYX</span></a>
-  <nav aria-label="页面导航">
-    <a href="#about">关于我</a><a href="#work">研究</a><a href="#lab">取证图谱</a><a href="#contact">交流</a>
-  </nav>
-  <a class="github" href="https://github.com/XuanYuetan" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#arrow"/></svg></a>
-  <i id="progress"></i>
+  <div class="wrap header-in">
+    <a class="brand" href="#home" aria-label="回到首页，图像取证">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 0h8v8H0zM11 0h7v8h-7zM0 11h8v7H0zM0 21h8v6H0zM11 11h7v7h-7zM11 21h7v6h-7zM21 11h6v7h-6zM21 21h6v6h-6z"/><path fill="var(--accent)" stroke="none" d="M22 0h7v7h-7z"/></svg>
+      <span>图像取证</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#about">研究</a><a href="#work">实验</a><a href="#lab">图谱</a>
+      <a href="https://github.com/XuanYuetan" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+    <button class="motion" aria-pressed="true" aria-label="滚动动效" title="关闭动效">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7Z"/></svg>
+    </button>
+  </div>
 </header>
 <main>
-  <section id="home" class="hero" aria-labelledby="heroTitle">
-    <div class="horizon" aria-hidden="true"></div>
-    <div class="sun" aria-hidden="true"></div>
-    <canvas id="sky" aria-hidden="true"></canvas>
+  <section class="hero wrap" id="home" aria-label="个人介绍与篡改定位示例">
     <div class="intro">
-      <div class="hello"><i></i>AI 鉴伪研究<i></i></div>
-      <h1 id="heroTitle">Tan <em>Yuexuan</em></h1>
-      <p>我研究如何识别 AI 生成的图像，找出被修改的区域。</p>
+      <h1 lang="en" class="ts-title"><span>Tan</span> <span>Yuexuan</span></h1>
+      <p>我研究 AI 图像鉴伪，尤其关注图片经过编辑、压缩和转发后留下的细微痕迹。</p>
+      <a href="#about" class="read"><svg aria-hidden="true"><use href="#arrow"/></svg>研究笔记</a>
     </div>
-    <div class="birds" aria-hidden="true">
-      <svg viewBox="0 0 190 90" fill="none" stroke="currentColor" stroke-linecap="round">
-        <path d="M5 54q10-2 17 5 3-11 14-14M84 22q14 1 21 12 8-14 22-14" stroke-width="2.5"/>
-        <path d="M56 69q7-1 12 4 4-6 12-6M146 40q5-4 13 0 5-9 12-10M134 75q4-1 7 3 4-6 9-6" stroke-width="1.9"/>
-      </svg>
+    <figure class="folio">
+      <div class="drawing">
+        <div class="print">
+          <canvas id="baseScene" width="1440" height="1200" aria-label="原始插画，雾中的山与江面"></canvas>
+          <canvas id="editedScene" width="1440" height="1200" aria-label="在江面上添了一艘红帆船"></canvas>
+          <canvas id="maskScene" width="1440" height="1200" aria-label="两幅插画逐像素比较得到的红色改动标注" hidden></canvas>
+        </div>
+        <div class="marker" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="m11 6-6 6 6 6m10-12 6 6-6 6"/></svg></div>
+        <input id="compare" type="range" min="0" max="100" value="33" aria-label="拖动竖线对比加船前后" aria-describedby="comparison">
+      </div>
+      <figcaption><span id="comparison">拖动竖线，移走红帆船</span>
+        <button class="ts-button" id="maskToggle" aria-controls="maskScene" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg><span>标出改动</span></button>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="about wrap" id="about" aria-labelledby="research-title">
+    <h2 id="research-title">研究笔记</h2>
+    <div class="note">
+      <p class="lead">有了底图，找出这艘船只需要做一次减法。</p>
+      <p>把两张插画对齐，逐个像素相减，再把有差别的地方标红。除了船帆和桅杆，还能看到水里一片细碎的倒影。</p>
+      <p>真正做鉴伪时，往往只有流传下来的那一张图。我研究怎样从单张图里定位被改动的区域，也关注生成图像检测器在遇到新模型时的表现。</p>
     </div>
-    <canvas id="ranges" aria-hidden="true"></canvas>
-    <canvas id="lake" aria-hidden="true"></canvas>
-    <div class="sail" aria-hidden="true">
-      <svg viewBox="0 0 86 110">
-        <defs><linearGradient id="sailfill" x1="0" x2="1"><stop stop-color="#f36c30"/><stop offset="1" stop-color="#ffb555"/></linearGradient></defs>
-        <path d="M42 0v90" stroke="#163c44" stroke-width="1.5"/>
-        <path d="M40 4 7 81l33-6Z" fill="url(#sailfill)"/>
-        <path d="M45 16q29 39 30 65L45 76Z" fill="#fff2ce"/>
-        <path d="M1 84q40 4 84-1L69 94H16Z" fill="#142e3e"/>
-        <path d="M21 96h45m-58 3h64m-39 4h37m-45 3h8" stroke="#ffb56a" stroke-width="1.1" opacity=".75"/>
-      </svg>
-    </div>
-    <canvas id="shores" aria-hidden="true"></canvas>
-    <div class="hero-edge">
-      <span class="small-label">IMAGE <i></i> FORENSICS</span>
-      <a class="scroll-link" href="#about"><svg><use href="#down"/></svg>探索研究</a>
-      <button class="motion" aria-label="暂停动态效果"><span class="motion-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="motion-label">动效开启</span></button>
+    <figure class="strip reveal">
+      <div><canvas id="beforeCrop" width="440" height="400"></canvas><figcaption>底图</figcaption></div>
+      <div><canvas id="afterCrop" width="440" height="400"></canvas><figcaption>加入红帆船</figcaption></div>
+      <div><canvas id="maskCrop" width="440" height="400"></canvas><figcaption>改动范围</figcaption></div>
+    </figure>
+  </section>
+  <section class="experiment" id="work" aria-labelledby="experiment-title">
+    <div class="wrap exp-grid">
+      <div class="exp-controls"><div class="exp-info">
+        <h2 id="experiment-title">压缩实验</h2>
+        <p>把同一张插画存成不同质量的 JPEG。向左拖动滑块，留意帆绳旁边渐渐出现的色块。</p>
+        <div class="quality">
+          <label for="quality">JPEG 质量</label><output id="qualityValue" for="quality">30</output>
+          <input type="range" id="quality" min="5" max="95" value="30" step="1">
+        </div>
+        <button id="diffToggle" class="ts-button" aria-controls="compressedScene zoomView" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg><span>查看压缩差异</span></button>
+      </div></div>
+      <figure class="samples">
+        <div class="inspect">
+          <canvas id="compressedScene" width="960" height="800" aria-label="JPEG 压缩预览"></canvas>
+          <button id="region" aria-label="调整放大位置，使用方向键移动" aria-describedby="inspectHelp"></button>
+        </div>
+        <figcaption><span id="previewMode" aria-live="polite">压缩预览</span><span id="inspectHelp">点选画面，放大局部</span></figcaption>
+      </figure>
+      <section class="detail" aria-labelledby="crop-title">
+        <div><h3 id="crop-title">同一处细节</h3>
+          <p>左边是压缩前的细节。右边切换到差异图后，越亮的地方变化越大。没有添加或移除任何物体，单是压缩就留下了这些痕迹。</p>
+        </div>
+        <figure><canvas id="zoomView" width="768" height="276" aria-label="放大比较所选位置的原图和压缩结果"></canvas>
+          <figcaption><span>压缩前</span><span id="zoomMode">压缩后</span></figcaption>
+        </figure>
+      </section>
     </div>
   </section>
-
-  <section id="about" class="about">
-    <div class="bio">
-      <div class="orbit" aria-hidden="true">
-        <canvas id="contours"></canvas>
-        <span class="orbit-dot"></span>
-        <span class="monogram">TY<em>X</em></span>
-        <span class="caption small-label">AI IMAGE DETECTION</span>
-      </div>
-      <div class="bio-copy">
-        <div class="tag">01 <i></i> RESEARCH FOCUS</div>
-        <h2>一张图，<br>从何<em>而来？</em></h2>
-        <p class="story">我是 Tan Yuexuan，研究方向是 AI 鉴伪。面对一张图，我想弄清它是由相机拍摄、由 AI 生成，还是在拍摄后经过了局部修改。</p>
-        <p class="story">我尤其关注检测方法能否适应新的生成模型。如果训练时从未见过某个模型生成的图像，检测器还能从纹理和频率分布中找到可靠的线索吗？</p>
-        <a class="under" href="#work">探索研究方向 <svg><use href="#down"/></svg></a>
+  <section class="lab wrap" id="lab" data-index="0" aria-labelledby="labTitle">
+    <div class="viewer">
+      <h2 id="labTitle">图像分析</h2>
+      <div class="gallery-nav">
+        <button class="prev" aria-label="上一张图谱" disabled><svg><use href="#arrow"/></svg></button>
+        <span aria-live="polite"><b id="labPage">1</b> / 3</span>
+        <button class="next" aria-label="下一张图谱"><svg><use href="#arrow"/></svg></button>
       </div>
     </div>
-  </section>
-
-  <section id="work" class="work">
-    <div class="work-title reveal">
-      <div><div class="tag">02 <i></i> RESEARCH QUESTIONS</div><h2>研究方向<span>.</span></h2></div>
-      <p>用一幅插画，演示两类鉴伪问题</p>
-    </div>
-    <div class="stack">
-      <article class="project paper">
-        <div class="project-copy">
-          <span class="small-label">01 / MANIPULATION LOCALIZATION</span>
-          <h3>局部篡改定位</h3>
-          <p>湖上的帆船是后来添的。如果只给检测器看编辑后的图，它能沿着船帆和船身勾出改动的边界，同时保留原来的水波吗？</p>
-          <p class="hint">左右拖动对比插画。点击下方按钮，会用橙色标出两幅图中实际发生变化的像素。</p>
-          <button class="action" id="maskToggle" aria-pressed="false" aria-controls="maskScene"><span>标出改动区域</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></svg></button>
-        </div>
-        <div class="drawing">
-          <canvas id="baseScene" width="800" height="600" aria-label="编辑前的山湖插画"></canvas>
-          <canvas id="editedScene" width="800" height="600" aria-label="加入一艘帆船后的山湖插画"></canvas>
-          <canvas id="maskScene" width="800" height="600" aria-label="橙色标出新增的帆船与水面倒影" hidden></canvas>
-          <div class="image-notes"><span>编辑前</span><span>编辑后</span></div>
-          <span class="marker" aria-hidden="true">↔</span>
-          <input id="compare" type="range" min="0" max="100" value="39" aria-label="编辑前后对比位置">
-        </div>
+    <div id="gallery" tabindex="0" aria-label="帆船图谱，可用左右方向键翻页" role="group">
+      <article class="study">
+        <canvas id="edges" aria-label="帆船插画的 Sobel 边缘图"></canvas>
+        <div><h3>轮廓</h3><span lang="en">Sobel edges</span><p>帆绳很细，在这里却很亮。Sobel 算子会把亮度变化剧烈的地方凸显出来。看一看船上的帆绳，再对照远处的山脊。</p></div>
       </article>
-      <article class="project compression">
-        <div class="project-copy">
-          <span class="small-label">02 / DETECTION ROBUSTNESS</span>
-          <h3>检测鲁棒性</h3>
-          <p>图片经过平台压缩，船帆边缘和远处的树梢都可能出现变化。怎样让检测模型区分压缩痕迹和生成痕迹，减少对真实照片的误判？</p>
-          <p class="hint">调低 JPEG 质量，再查看压缩前后的像素差。颜色越亮，变化越大。</p>
-          <button class="action" id="diffToggle" aria-pressed="false" aria-controls="compressedScene"><span>查看压缩差异</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8m-4-4v8"/></svg></button>
-        </div>
-        <div class="samples">
-          <div class="sample-view">
-            <canvas id="compressedScene" width="800" height="600" aria-label="帆船插画的 JPEG 压缩预览"></canvas>
-            <span id="previewMode" class="image-label">压缩预览</span>
-          </div>
-          <div class="quality-controls">
-            <label for="quality">JPEG 质量</label>
-            <input id="quality" type="range" min="5" max="95" step="1" value="28">
-            <output for="quality" id="qualityValue">28</output>
-          </div>
-        </div>
+      <article class="study" hidden>
+        <canvas id="residual" aria-label="高频残差图，红色偏亮，蓝色偏暗"></canvas>
+        <div><h3>高频残差</h3><span lang="en">High-pass residual</span><p>把每个像素的亮度和周围 3 × 3 区域的平均值相减。红色偏亮，蓝色偏暗。大片雾气淡了下去，水面的细纹反而更容易看清。</p></div>
+      </article>
+      <article class="study" hidden>
+        <canvas id="spectrum" aria-label="画面中心方形区域的二维傅里叶幅度谱"></canvas>
+        <div><h3>频谱</h3><span lang="en">Fourier spectrum</span><p>取插画中央的正方形做傅里叶变换。图心附近对应大范围的明暗起伏，越靠外，纹理越细。亮点的位置描述频率和方向，在原图里没有对应的坐标。</p></div>
       </article>
     </div>
+    <p class="caveat">以上图像均由这幅插画计算得到，仅用于解释取证方法，无法据此判定图像真伪。</p>
   </section>
-
-  <section id="lab" class="lab">
-    <div class="lab-frame">
-      <div class="lab-heading"><div><div class="tag">03 <i></i> FORENSIC VIEWS</div><h2>取证图谱<span>.</span></h2></div>
-        <div class="lab-tools"><span><b id="labPage">01</b> / 03</span><button class="prev" aria-label="上一张图谱"><svg><use href="#down"/></svg></button><button class="next" aria-label="下一张图谱"><svg><use href="#down"/></svg></button></div>
-      </div>
-      <p class="lab-note">从三个角度观察同一幅帆船插画。图中的特征可以提供分析线索，单凭这些特征无法判定图像真伪。</p>
-      <div class="rail">
-        <article class="study">
-          <div class="poster"><canvas id="edges" aria-label="山脊、松林、帆船的亮度边缘图"></canvas></div>
-          <footer><h3>边缘强度</h3><span>Sobel Edges</span></footer>
-          <p>亮线标出明暗变化剧烈的地方。沿着船帆看，边缘的锐利程度和周围景物有什么不同？</p>
-        </article>
-        <article class="study">
-          <div class="poster"><canvas id="residual" aria-label="每个像素的亮度和邻域均值之差"></canvas></div>
-          <footer><h3>高频残差</h3><span>High-Pass Residual</span></footer>
-          <p>把每个像素与周围 3 × 3 区域的平均亮度做比较。橙红表示偏亮，深蓝表示偏暗，细小的纹理由此显现。</p>
-        </article>
-        <article class="study">
-          <div class="poster spectrum"><canvas id="spectrum" aria-label="帆船插画中心方形区域的二维傅里叶幅度谱"></canvas></div>
-          <footer><h3>傅里叶幅度谱</h3><span>Fourier Spectrum</span></footer>
-          <p>取画面中央的方形区域，观察不同尺度的重复纹理。图心附近对应缓慢的明暗变化，越向外，变化越细密。</p>
-        </article>
-      </div>
-      <div class="lab-line"><i></i></div>
+  <section class="reading wrap" aria-labelledby="further">
+    <h2 id="further">延伸阅读</h2>
+    <div>
+      <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Ojha_Towards_Universal_Fake_Image_Detectors_That_Generalize_Across_Generative_Models_CVPR_2023_paper.pdf" target="_blank" rel="noopener noreferrer"><span>检测器如何应对没见过的生成模型<small>Ojha, Li &amp; Lee · CVPR 2023 · PDF</small></span><svg><use href="#external"/></svg></a>
+      <a href="https://mfc.nist.gov/" target="_blank" rel="noopener noreferrer"><span>图像篡改检测与定位的评测方法<small>NIST · Open Media Forensics Challenge</small></span><svg><use href="#external"/></svg></a>
     </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="ending reveal">
-      <div class="tag">04 <i></i> RESEARCH CONTACT</div>
-      <h2>研究交流<span>.</span></h2>
-      <p>如果你也在研究生成图像检测、篡改定位或跨模型泛化，欢迎到 GitHub 交流。</p>
-      <a class="action" href="https://github.com/XuanYuetan" target="_blank" rel="noopener noreferrer">@XuanYuetan <svg><use href="#arrow"/></svg></a>
-    </div>
-    <div class="sea" aria-hidden="true"></div>
-    <div class="endline"><span>© Tan Yuexuan</span><a href="#home">回到顶部 <svg><use href="#down"/></svg></a></div>
   </section>
 </main>
-<script>/* 逐层生成山脊、林线和水面。只有视口改变时重绘大图，滚动时移动各层。 */
-function landscape(sample = false) {
-  const hero = document.querySelector('.hero');
-  const w = sample ? 800 : hero.clientWidth, h = sample ? 900 : hero.clientHeight;
-  const d = sample ? 1 : Math.min(devicePixelRatio || 1, 2, 2500 / w);
-  let seed = 7905;
+<footer id="contact">
+  <div class="wrap">
+    <div><h2>研究交流</h2><a href="https://github.com/XuanYuetan" class="profile" target="_blank" rel="noopener noreferrer">GitHub / XuanYuetan <svg><use href="#external"/></svg></a></div>
+    <div class="footline"><span>© Tan Yuexuan</span><a href="#home">回到顶部 <svg><use href="#arrow"/></svg></a></div>
+  </div>
+</footer>
+<script>// Waterline anchor at (x, y). All strokes are in boat-local coordinates.
+function drawJunk(ctx, x, y, width) {
+  if (!(width > 0)) return;
+  const scale = width / 1000;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.translate(-500, -1160);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  const ink = '#201d1a', wood = '#463125', light = '#c5996c';
+  function path(d, fill, stroke, weight = 2) {
+    const p = new Path2D(d);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(p); }
+    if (stroke) { ctx.lineWidth = weight; ctx.strokeStyle = stroke; ctx.stroke(p); }
+  }
+  const line = (d, color=ink, weight=2) => path(d, null, color, weight);
+  const rect = (a,b,w,h,c) => { ctx.fillStyle=c; ctx.fillRect(a,b,w,h); };
+  let seed = 365;
   const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  function context(id) {
-    const canvas = sample ? document.createElement('canvas') : document.getElementById(id);
-    canvas.width = Math.round(w*d); canvas.height = Math.round(h*d);
-    const c = canvas.getContext('2d');
-    c.scale(d,d);
-    return c;
+  function sail(rows, shades) {
+    // Sewn panels swell a little between the straight bamboo battens.
+    for (let i=1; i<rows.length; i++) {
+      const [a,b,c,d] = rows[i-1], [e,f,g,h] = rows[i];
+      const panel = new Path2D(
+        'M'+a+' '+b+'L'+c+' '+d+'Q'+((c+g)/2-7)+' '+((d+h)/2)+' '+g+' '+h+
+        'L'+e+' '+f+'Q'+((e+a)/2-9)+' '+((f+b)/2)+' '+a+' '+b+'Z'
+      );
+      ctx.fillStyle = shades[(i-1)%shades.length];
+      ctx.fill(panel);
+      ctx.save();
+      ctx.clip(panel);
+      // Vertical strips of sailcloth and a thin printed texture.
+      for (let j=1; j<10; j++) {
+        const t=j/10;
+        const u=a+(c-a)*t, v=b+(d-b)*t, r=e+(g-e)*t, s=f+(h-f)*t;
+        line('M'+u+' '+v+'Q'+((u+r)/2-4)+' '+((v+s)/2)+' '+r+' '+s,
+          j===2?'#56191291':'#671b1550',j===2?5:1.65);
+      }
+      for(let k=0; k<(g-e)*.65; k++){
+        const tx=Math.min(a,e)-5+rand()*(Math.max(c,g)-Math.min(a,e)+10);
+        const ty=Math.min(b,d)+rand()*(Math.max(h,f)-Math.min(b,d));
+        rect(tx,ty,rand()*3+.5,rand()*7+.5,rand()>.4?'#51180942':'#ffb67266');
+      }
+      path('M'+a+' '+b+'L'+c+' '+d+'L'+g+' '+h+'Q'+(c-17)+' '+(d+8)+' '+a+' '+(b+17)+'Z','#6319124f');
+      ctx.restore();
+      line('M'+a+' '+b+'L'+e+' '+f+'M'+c+' '+d+'L'+g+' '+h,'#552015',3);
+    }
+    rows.forEach(([a,b,c,d],i)=>{
+      const slope=(d-b)/(c-a);
+      const spar='M'+(a-6)+' '+(b-6*slope)+'L'+(c+8)+' '+(d+8*slope);
+      const end=i===0||i===rows.length-1;
+      line(spar,'#451e17',end?7:4);
+      line('M'+a+' '+(b-2)+'L'+c+' '+(d-2),'#f6b57495',end?2:1.3);
+      rect(c-4,d-3,6,7,ink);
+    });
   }
-  const sky = context('sky'), land = context('ranges'), lake = context('lake'), shore = context('shores');
-  const unit = Math.min(w/1100,h/780);
-  const horizon = Math.round(h*.699);
-  const grad = (c,top,bottom,colors) => {
-    const g = c.createLinearGradient(0,top,0,bottom);
-    colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));
-    return g;
+  // Stays, masts, and tapered pennants.
+  line('M11 974L151 397L353 930M179 980L414 127L802 949M417 136L223 992M421 137Q587 441 799 366L986 922M802 367L638 960M801 387L954 960','#382a23bd',2.4);
+  path('M388 1032L412 107L421 106L409 1036ZM175 1004L142 378L149 378L191 1004ZM775 970L798 348L805 348L790 970Z',wood,ink,2.5);
+  line('M416 115L394 1013M145 380L182 963M800 352L781 956',light,1.8);
+  path('M417 114Q386 104 365 115T282 124Q323 137 371 132L417 139ZM799 359L723 365L772 371L800 379Z','#a32b1c');
+  line('M411 157L550 39M409 154L338 248M801 375L886 317M146 397L223 310',ink,3);
+  // Fore, main and mizzen. The differing fan angles keep the three sails legible.
+  sail([[94,480,217,310],[98,519,255,370],[103,565,281,439],
+    [106,619,294,521],[111,677,302,604],[116,737,305,690],
+    [120,793,305,775],[124,865,300,871]],
+    ['#ac321f','#c33521','#b93020','#bc3923']);
+  sail([[362,235,549,41],[359,271,606,93],[356,316,653,155],
+    [354,369,682,221],[351,426,700,295],[348,490,711,376],
+    [345,554,714,458],[342,620,710,545],[339,689,706,635],
+    [336,754,697,729],[333,818,680,836]],
+    ['#98291a','#b13020','#bd3421','#c33521','#bd311d','#b72e1b','#af321f']);
+  sail([[757,454,876,314],[755,497,913,377],[753,545,937,446],
+    [750,602,955,526],[748,657,961,606],[746,716,958,686],
+    [742,770,951,767],[738,823,939,858]],
+    ['#90271d','#a32a1b','#aa2d1e','#a62c1a','#982819']);
+  // Lacing, sheets and hoisting ropes. Thin the lines across the canvas.
+  line('M416 141L404 827M146 424L174 873M800 376L787 834','#451c1477',6);
+  line('M104 611L57 964M125 865L101 987M300 871L367 1010M338 740L254 990M337 821L325 995M680 837L781 936M740 817L715 948M935 856L980 924M739 824L873 944',ink,2.4);
+  line('M304 689L344 906L379 1008M303 775L344 906M302 870L344 906M708 632L695 871L618 998M701 728L695 871M679 837L695 871M954 765L917 891L946 948M941 856L917 891','#40231b',2);
+  line('M380 1014L403 829L435 994M361 1013L394 840M783 832L833 963M169 865L134 994M176 865L221 1001',ink,3);
+  // Stern gallery with timber rails and a low cabin amidships.
+  path('M653 939L682 902L838 898L867 920L981 909L962 1027L663 1043Z',ink);
+  path('M635 917Q831 912 960 894L943 911L658 932Z','#403125',ink,4);
+  for(let i=0;i<9;i++) {
+    rect(676+i*31,932-i*2,17,24,i%3===1?'#d3af7c':'#89684c');
+    rect(676+i*31,943-i*2,19,3,ink);
+  }
+  path('M233 1030L259 985L299 972L492 974L523 961L626 963L678 1006L626 1058Z','#352b23',ink,4);
+  path('M248 985L277 958L487 959L516 948L620 950L645 967L490 978Z','#635444',ink,4);
+  for(let i=0; i<10; i++) rect(283+i*34,990-i*1.4,22,24,'#1a1a19');
+  line('M78 970Q238 1034 503 1009Q706 1001 961 950M844 899L850 856L953 852L952 915M886 855V915M923 854V910',ink,5);
+  for(let i=0; i<20; i++){
+    const xx=86+44*i, yy=1015-(xx-416)**2*.00021;
+    line('M'+xx+' '+yy+'l1 54',ink,5);
+  }
+  // The planking follows the sheer of the hull.
+  path('M2 938Q120 1025 318 1037Q638 1051 997 952L969 1079L900 1156Q611 1163 169 1156L62 1075Z','#201e1a',ink,4);
+  path('M11 958Q145 1051 385 1050Q705 1054 994 971L988 993Q530 1144 32 995Z','#663728');
+  line('M9 945Q118 1030 342 1043Q648 1055 992 962','#ba9064',5);
+  line('M61 1032Q442 1164 972 1038','#85654e',3);
+  line('M98 1088Q471 1181 965 1069M137 1130Q570 1179 932 1110','#5f4737',3);
+  line('M22 960L68 1047L180 1153M919 1140L978 981M939 982L916 1069L874 1153','#171815',8);
+  for(let i=0; i<18; i++){
+    const xx=140+i*43, yy=1069-(xx-415)**2*.00024;
+    rect(xx,yy,16,7,'#1c1917');
+    rect(xx,yy+8,14,2.5,'#b59063');
+  }
+  ctx.restore();
+}
+
+// A small edition of the same landscape is used throughout the page.
+// Pixel coordinates are independent of the viewer's screen and pixel ratio.
+function paintLake(base, edited) {
+  const c = base.getContext('2d'), d = edited.getContext('2d');
+  const w=base.width, h=base.height, shore=728;
+  let seed=24621;
+  const random=()=> (seed=seed*16807%2147483647)/2147483647;
+  const rand=(a,b)=>a+random()*(b-a);
+  const clip=x=>Math.min(1,Math.max(0,x));
+  const grit=new Float32Array(65536);
+  for(let i=0;i<grit.length;i++)grit[i]=random()-.5;
+  function noise(x,y){
+    x+=512;y+=512;
+    const X=x|0,Y=y|0,t=x-X,s=y-Y,u=t*t*(3-2*t),v=s*s*(3-2*s);
+    const i=(X+Y*256)&65535;
+    return (grit[i]*(1-u)+grit[(i+1)&65535]*u)*(1-v)+(grit[(i+256)&65535]*(1-u)+grit[(i+257)&65535]*u)*v;
+  }
+  const gradient=(ctx,top,bottom,stops)=>{
+    const g=ctx.createLinearGradient(0,top,0,bottom);
+    stops.forEach(([key,ink])=>g.addColorStop(key,ink));return g;
   };
-  // 短线组成的薄云，空出标题所在的天空。
-  for (let i=0;i<31;i++) {
-    const x=(rand()>.5 ? rand()*.25 : 1-rand()*.25)*w;
-    const y=(.07+rand()*.47)*h;
-    for (let j=0;j<34;j++) {
-      sky.fillStyle='rgba(255,254,232,'+rand()*.11+')';
-      sky.beginPath();
-      sky.ellipse(x+(rand()-.5)*w*.14,y+(rand()-.5)*16,rand()*w*.066,.2+rand()*.9,-.045,0,Math.PI*2);
-      sky.fill();
-    }
-  }
-  // 在控制点之间分形细分，保持空间层次，不随刷新改变构图。
-  function profile(points, strength) {
-    const line = new Float32Array(w+1);
-    function refine(x,y,X,Y,k) {
-      line[x]=y; line[X]=Y;
-      if (X-x<2) return;
-      const m = (x+X)>>1;
-      const n = (y+Y)*.5+(rand()-.5)*k;
-      refine(x,y,m,n,k*.61); refine(m,n,X,Y,k*.61);
-    }
-    for (let i=1;i<points.length;i++) {
-      const [x,y]=points[i-1], [X,Y]=points[i];
-      refine(Math.round(x*w),y*h,Math.round(X*w),Y*h,strength*h*Math.sqrt((X-x)*7));
-    }
-    return line;
-  }
-  function pine(c,x,y,size) {
-    const wind = size*(rand()-.5)*.09;
-    const breadth = size*(.112+rand()*.085);
-    const count = size>50 ? 22 : size>18 ? 11 : 5;
-    c.beginPath(); c.moveTo(x+wind,y-size);
+  c.fillStyle=gradient(c,0,shore,[[0,'#c2c6c4'],[.24,'#d7d9d5'],[.63,'#f4f3ec'],[1,'#e5e4df']]);
+  c.fillRect(0,0,w,h);
+  c.beginPath();c.arc(571,279,100,0,Math.PI*2);c.fillStyle='#f9f8f1';c.fill();
+  function pine(x,y,size) {
+    const sway=rand(-.17,.17)*size;
+    c.beginPath();c.moveTo(x+sway,y-size);
     for (const side of [1,-1]) {
-      for(let n=0;n<count;n++) {
-        const u=(side===1?n+1:count-n)/count;
-        const a=x+wind*(1-u), b=y-size*(1-u);
-        const delta=breadth*(.14+u*.86)*(.62+rand()*.5)*side;
-        if(side===1) {
-          c.lineTo(a+delta,b);
-          c.lineTo(a+delta*.24,b-size*.032);
-        } else {
-          c.lineTo(a+delta*.24,b-size*.032);
-          c.lineTo(a+delta,b);
-        }
+      for(let j=0;j<10;j++){
+        const t=(side===1?j+1:10-j)/10;
+        const k=x+sway*(1-t), b=y-size*(1-t);
+        c.lineTo(k+side*rand(.06,.24)*(.3+t)*size,b);
+        c.lineTo(k+side*size*.024,b-size*.047);
       }
-      if (side===1) c.lineTo(x,y+size*.05);
+      if(side===1)c.lineTo(x,y+size*.14);
     }
-    c.closePath(); c.fill();
-    if (size>15) c.fillRect(x-size*.013,y-size*.2,size*.026,size*.35);
+    c.closePath();c.fill();
   }
-  function ridge(c, points, colors, strength, base, trees, texture=false) {
-    const line=profile(points,strength);
-    const g=grad(c,Math.min(...points.map(p=>p[1]))*h,base,colors);
-    c.fillStyle=g;
-    c.beginPath();c.moveTo(0,base);
-    for(let x=0;x<=w;x++) c.lineTo(x,line[x]);
-    c.lineTo(w,base);c.closePath();c.fill();
-    if(texture) {
-      c.save();c.clip();
-      for(let x=0;x<w;x+=.8+rand()*4) {
-        const y=line[Math.floor(x)];
-        const k=(line[Math.max(0,Math.floor(x)-9)]-y)/12;
-        c.fillStyle=k>0?'rgba(255,226,184,.10)':'rgba(11,52,74,.045)';
-        c.beginPath();c.moveTo(x,y);c.lineTo(x+rand()*10,y+rand()*3);
-        c.lineTo(x-20-rand()*48,y+rand()*h*.115);c.closePath();c.fill();
-      }
-      c.restore();
+  // Subdivide each ridge, then wash distant ranges out into mist.
+  function ridge(points,roughness,ink,opacity,tree,fade) {
+    const row=new Float32Array(w+1);
+    function divide(x,y,X,Y,r) {
+      if(X-x<2){row[x]=y;row[X]=Y;return}
+      const m=(x+X)>>1,z=(y+Y)*.5+r*(random()-.5);
+      divide(x,y,m,z,r*.61);divide(m,z,X,Y,r*.61);
     }
-    if (trees) {
-      c.fillStyle=g;
-      for (let x=0;x<w;x+=.6+rand()*trees*.09) {
-        const y=line[x|0], height = trees*(.18+rand()*.95);
-        if(y<base-1) pine(c,x,y+height*.1,height);
+    for(let k=1;k<points.length;k++){
+      const [x,y]=points[k-1],[X,Y]=points[k];
+      divide(x,y,X,Y,roughness*Math.sqrt((X-x)/140));
+    }
+    const stop=points.at(-1)[0];
+    const start=points[0][0];
+    const crest=Math.min(...points.map(p=>p[1]));
+    c.save();
+    c.globalAlpha=opacity;
+    c.fillStyle=ink;c.beginPath();c.moveTo(start,shore);
+    for(let x=start;x<=stop;x++)c.lineTo(x,row[x]);
+    c.lineTo(stop,shore);c.closePath();c.fill();
+    if(tree){
+      for(let x=start;x<stop;x+=rand(.5,tree*.25+1)){
+        const y=row[x|0];if(y<shore)pine(x,y+1,tree*rand(.15,1.1));
       }
     }
-    return line;
-  }
-  ridge(land,[[0,.39],[.075,.45],[.13,.49],[.21,.515],[.27,.48],[.32,.512],[.397,.475],[.5,.534],[.56,.505],[.606,.536],[.676,.486],[.758,.565],[.83,.514],[.9,.47],[1,.395]],
-    ['#a5b0bf','#d1b6b3','#fbd3ad'],.044,horizon,0,true);
-  ridge(land,[[0,.5],[.09,.456],[.19,.537],[.253,.514],[.35,.565],[.44,.539],[.49,.572],[.54,.552],[.63,.568],[.69,.54],[.751,.594],[.865,.52],[.946,.475],[1,.493]],
-    ['#7e91aa','#ab9fa8','#f4ceae'],.039,horizon,0,true);
-  ridge(land,[[0,.451],[.065,.527],[.141,.56],[.179,.539],[.28,.603],[.378,.603],[.48,.646],[.555,.621],[.663,.585],[.77,.61],[.87,.529],[1,.422]],
-    ['#567490','#757f99','#c8a9a0'],.025,horizon,3*unit,true);
-  ridge(land,[[0,.51],[.13,.55],[.25,.628],[.39,.646],[.5,.667],[.615,.643],[.72,.65],[.864,.574],[.925,.582],[1,.53]],
-    ['#305774','#55768a','#8a949f'],.018,horizon,7*unit);
-  ridge(land,[[0,.55],[.07,.603],[.15,.62],[.215,.674],[.323,.685],[.476,.699],[.597,.699],[.64,.684],[.82,.632],[.911,.593],[1,.607]],
-    ['#244e67','#42677e','#677e8c'],.01,horizon,11*unit);
-  ridge(land,[[0,.568],[.049,.628],[.18,.66],[.21,.688],[.41,.706],[.62,.72],[.741,.692],[.804,.684],[.926,.65],[1,.61]],
-    ['#143c54','#1d4358','#30596a'],.011,horizon,Math.max(7,23*unit));
-  lake.fillStyle=grad(lake,horizon,h,['#ecc5a7','#91a5a9','#496f7e','#193e51']);
-  lake.fillRect(0,horizon-2,w,h-horizon+2);
-  lake.globalAlpha=.50;
-  for (let y=horizon;y<h;y+=1) {
-    const dy=y-horizon, depth=dy/(h-horizon);
-    const offset=depth*(Math.sin(dy*.34)*7+(rand()-.5)*25);
-    lake.drawImage(land.canvas,0,(horizon-1-dy*.78-depth*rand()*9)*d,w*d,d*1.2,offset,y,w,1.4);
-  }
-  lake.globalAlpha=1;
-  for(let i=0;i<w*5;i++) {
-    const z=rand(), pos=rand()*w, light=Math.abs(pos/w-.72)<.1+z*.14;
-    lake.fillStyle=rand()>.45 ? (light?'#ffd79d':'#ffdcb4') : '#193e55';
-    lake.globalAlpha=rand()*.18;
-    lake.fillRect(pos,horizon+z*z*(h-horizon),rand()*(6+z*46),.3+z*rand());
-  }
-  for (let i=0;i<360;i++) {
-    const z=rand();
-    lake.fillStyle='#ffe9b5';lake.globalAlpha=rand()*.76;
-    lake.fillRect(w*(.733+(rand()-.5)*(.03+z*.21)),horizon+z*h*.214,rand()*(3+z*27),.45+rand()*.9);
-  }
-  lake.globalAlpha=1;
-  function bank(flip) {
-    shore.save();
-    if(flip) {shore.translate(w,0);shore.scale(-1,1)}
-    const width=flip?.294:.36;
-    const a=profile([[0,flip?.666:.69],[.1,.723],[.17,.758],[width-.055,.793],[width,.808],[1,.81]],.009);
-    shore.fillStyle='#153b4b';
-    shore.beginPath();shore.moveTo(0,h*.82);
-    for(let x=0;x<w*width;x++) shore.lineTo(x,a[x]);
-    shore.lineTo(0,h*.82);shore.fill();
-    for(let x=0;x<w*width;x+=1+rand()*3) {
-      const t=1-x/(w*width),size=(.12+rand()*.85)*h*.16*t**1.7;
-      pine(shore,x,a[x|0]+2,size);
-      shore.fillStyle='rgba(22,53,67,.43)';
-      shore.fillRect(x,.815*h,rand()*5,size*rand()*.7);
-      shore.fillStyle='#153b4b';
+    c.beginPath();c.moveTo(start,shore);
+    for(let x=start;x<=stop;x++)c.lineTo(x,row[x]);
+    c.lineTo(stop,shore);c.closePath();c.clip();
+    // Broken rock facets with a dry brush edge.
+    for(let x=start;x<stop;x+=rand(.9,4.8)){
+      const y=row[x|0],l=rand(15,320), side=row[Math.min(stop,(x|0)+8)]-row[Math.max(start,(x|0)-8)];
+      c.globalAlpha=rand(.009,.078)*opacity;
+      c.fillStyle=side<0?'#fcfaf2':'#0b1012';
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+rand(1,22),y+rand(2,28));
+      c.lineTo(x-l*rand(.08,.44),y+l);c.lineTo(x-l*.14,y+l*.54);c.fill();
     }
-    const max=flip?.46:.49;
-    const line=profile([[0,.78],[.11,.855],[.23,.93],[max,.998],[.65,1.04],[1,1.07]],.025);
-    shore.fillStyle='#0e2835';shore.beginPath();shore.moveTo(0,h);
-    for(let x=0;x<max*w;x++) shore.lineTo(x,line[x]);
-    shore.lineTo(max*w,h+2);shore.lineTo(0,h+2);shore.fill();
-    for(let x=0;x<max*w;x+=1+rand()*3.6) {
-      const t=1-x/(w*max);
-      const size=(.15+rand()*.83)*h*(flip?.32:.35)*t**2.7;
-      pine(shore,x,line[x|0]+3,size);
+    c.globalAlpha=1;
+    c.fillStyle=gradient(c,crest,shore,[[0,'#eeeeea00'],[.55,'rgba(235,236,231,'+fade*.42+')'],[1,'rgba(242,242,233,'+fade+')']]);
+    c.fillRect(start,crest,stop-start,shore-crest);
+    c.restore();
+  }
+  ridge([[0,408],[104,354],[226,399],[305,326],[360,364],[477,266],[566,357],[736,284],[871,337],[1110,170],[1260,182],[1440,69]],66,'#87918f',.49,0,.94);
+  ridge([[0,464],[95,387],[200,421],[403,306],[548,433],[599,398],[728,467],[947,235],[1016,271],[1172,132],[1259,188],[1440,105]],58,'#657071',.57,4,.98);
+  ridge([[0,450],[98,348],[160,356],[236,295],[356,435],[437,447],[523,520],[621,495],[815,600],[1140,696],[1440,724]],42,'#566262',.71,7,.95);
+  ridge([[0,622],[157,550],[401,620],[557,571],[740,551],[816,499],[941,382],[1001,396],[1116,284],[1165,272],[1251,301],[1370,176],[1440,122]],35,'#424d4e',.8,10,.92);
+  ridge([[0,327],[113,403],[191,483],[267,498],[325,541],[460,562],[509,635],[695,687],[791,728]],34,'#394745',.84,15,.77);
+  ridge([[500,728],[812,639],[935,556],[1054,534],[1203,396],[1309,434],[1440,266]],32,'#293335',.93,20,.76);
+  ridge([[0,469],[60,482],[192,559],[237,616],[403,657],[467,699],[648,728]],19,'#263232',.9,24,.31);
+  ridge([[944,728],[1050,710],[1181,648],[1260,543],[1377,514],[1440,474]],17,'#182123',1,37,.17);
+  // A flock for scale, disappearing into the valley.
+  for(const [x,y,z,r] of [[398,350,1.1,-.2],[353,342,.74,.2],[469,305,.69,-.03],[338,374,.6,.12],[389,382,.4,-.06],[528,290,.36,-.18]]){
+    c.save();c.translate(x,y);c.rotate(r);c.scale(z,z);
+    c.fillStyle='#222a29';c.fill(new Path2D('M-21 -10 Q-8 -10 0 -1 Q6 -9 18 -6 Q8 -6 1 3 L-2 4 Q-5 -4 -21 -10Z'));c.restore();
+  }
+  c.fillStyle=gradient(c,shore,h,[[0,'#ecebe3'],[.28,'#a8afac'],[.8,'#d8dad3'],[1,'#eeeeea']]);
+  c.fillRect(0,shore,w,h-shore);
+  for(let y=0;y<h-shore;y++){
+    const u=y/(h-shore);
+    const dx=(Math.sin(y*.23)*10+rand(-47,47))*(u+.15);
+    c.globalAlpha=(.70-.58*u)*rand(.80,1);
+    c.drawImage(base,0,shore-1-y*.83-random()*(6+u*34),w,1,dx-54,shore+y,w+108,1);
+  }
+  for(let j=0;j<12000;j++){
+    const m=random()**1.6;
+    c.globalAlpha=rand(.02,.34);c.fillStyle=random()>.52?'#fffffa':'#47504e';
+    c.fillRect(rand(-80,w),shore+m*485,rand(.4,8+80*m),rand(.26,1.33));
+  }
+  c.globalAlpha=1;
+  const img=c.getImageData(0,0,w,h), data=img.data;
+  for(let y=0,i=0; y<h; y++){
+    for(let x=0;x<w;x++,i+=4){
+      const shade=data[i+1]/255;
+      const n=noise(x*.009,y*.036)+.55*noise(x*.022,y*.091)+.32*noise(x*.066,y*.173);
+      const fog=clip(.35-Math.abs(y-552)/630+n*.32);
+      const gr=(random()+random()+random()-1.5)*(12+14*(1-shade));
+      const shift=n*12+gr+fog*(236-data[i])*.59;
+      data[i]+=shift;data[i+1]+=shift;data[i+2]+=shift;
     }
-    shore.restore();
   }
-  bank(false);bank(true);
-  shore.fillStyle=grad(shore,h*.845,h,['#0e283500','#0e2835']);shore.fillRect(0,h*.845,w,h*.16);
-  const tile=document.createElement('canvas');
-  tile.width=tile.height=174;
-  const tc=tile.getContext('2d');
-  const data=tc.createImageData(174,174);
-  for(let i=0;i<data.data.length;i+=4) {
-    const v=rand()>.5 ? 255:0;
-    data.data.set([v,v,v,rand()*11],i);
+  c.putImageData(img,0,0);
+  const boat=document.createElement('canvas');
+  boat.width=w;boat.height=h;
+  const keel=868;
+  drawJunk(boat.getContext('2d'),825,keel,302);
+  d.drawImage(base,0,0);
+  d.drawImage(boat,0,0);
+  for(let y=0;y<316;y++){
+    const v=y/316;
+    const x=(rand(-1,1)*35+Math.sin(y*.24)*12)*(.22+v);
+    for(let part=600;part<1030;part+=rand(13,75)){
+      d.globalAlpha=.85*(1-v)**1.5*rand(.14,1);
+      const width=rand(21,101);
+      d.drawImage(boat,part,keel-2-y-random()*20*v,width,1,part+x+rand(-10,10),keel+y,width,rand(1,2.5));
+    }
   }
-  tc.putImageData(data,0,0);
-  shore.fillStyle=shore.createPattern(tile,'repeat');shore.fillRect(0,0,w,h);
-  if(sample) return [sky.canvas,land.canvas,lake.canvas,shore.canvas];
+  d.globalAlpha=1;
 }
 </script>
 <script>// 三种观察同一张图的方式。每种图使用独立的显示对比度。
@@ -595,9 +688,9 @@ function renderSignals(source, edges, residual, spectrum) {
     }
     return new Uint32Array(table.buffer);
   }
-  const sea=gradient([7,25,46],[15,95,117],[51,219,191],[255,247,207]);
-  const paper=gradient([10,44,76],[255,247,224],[232,74,37]);
-  const plum=gradient([18,9,40],[53,19,76],[168,49,107],[255,111,99],[255,218,144]);
+  const sea=gradient([12,20,23],[50,73,80],[147,168,171],[248,247,231]);
+  const paper=gradient([16,43,60],[248,246,235],[192,52,26]);
+  const plum=gradient([23,23,23],[63,39,34],[148,47,32],[234,91,57],[255,234,204]);
   const Y=luma(source.getContext('2d'),w,h);
   const ec=pixels(edges,w,h), rc=pixels(residual,w,h);
   const image=ec.createImageData(w,h), detail=rc.createImageData(w,h);
@@ -663,264 +756,209 @@ function renderSignals(source, edges, residual, spectrum) {
   sc.putImageData(freq,0,0);
 }
 </script>
-<script>// 用固定尺寸绘制两张插画。桌面与手机均使用同一组像素，避免窗口大小改变实验结果。
-function setupForensics() {
-  const base = $('#baseScene'), edited = $('#editedScene');
-  const {width:w, height:h} = base;
-  const a = base.getContext('2d'), b = edited.getContext('2d');
-  const gradient = a.createLinearGradient(0, 0, 0, h*.64);
-  gradient.addColorStop(0,'#b7d6e5');
-  gradient.addColorStop(.52,'#ffe5bd');
-  gradient.addColorStop(1,'#ffc18d');
-  a.fillStyle = gradient;
-  a.fillRect(0, 0, w, h);
-  a.fillStyle = '#fff9d5';
-  a.beginPath();
-  a.arc(566,132,64,0,Math.PI*2);
-  a.fill();
-  for (const layer of landscape(true)) a.drawImage(layer, 0, -300);
-  b.drawImage(base, 0, 0);
-  // 共用首屏船帆的矢量轮廓，让改动区域有明确、可复核的边界。
-  b.save();
-  b.translate(387,259);
-  b.scale(1.74,1.74);
-  const sailColor = b.createLinearGradient(7,0,42,0);
-  sailColor.addColorStop(0,'#ef5026');
-  sailColor.addColorStop(1,'#ffb54e');
-  for (const el of document.querySelectorAll('.sail svg path')) {
-    const shape = new Path2D(el.getAttribute('d'));
-    const fill = el.getAttribute('fill'), line = el.getAttribute('stroke');
-    if (fill) {
-      b.fillStyle=fill.startsWith('url') ? sailColor : fill;
-      b.fill(shape);
-    }
-    if (line) {
-      b.strokeStyle = line;
-      b.lineWidth = Number(el.getAttribute('stroke-width'));
-      b.globalAlpha = Number(el.getAttribute('opacity') || 1);
-      b.stroke(shape);
-    }
+<script>function setupForensics(){
+  const base=$('#baseScene'), edited=$('#editedScene'), mask=$('#maskScene');
+  paintLake(base,edited);
+  const {width:w,height:h}=base;
+  const a=base.getContext('2d').getImageData(0,0,w,h).data;
+  const ctx=mask.getContext('2d');
+  ctx.drawImage(edited,0,0);
+  const map=ctx.getImageData(0,0,w,h), b=map.data;
+  for(let i=0;i<a.length;i+=4){
+    const modified=a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2];
+    b[i]=modified?206:26;
+    b[i+1]=modified?56:30;
+    b[i+2]=modified?33:29;
   }
-  b.restore();
-
-  const original = a.getImageData(0,0,w,h).data;
-  const source = b.getImageData(0,0,w,h).data;
-  const mask = $('#maskScene'), maskContext = mask.getContext('2d');
-  const map = maskContext.createImageData(w,h);
-  for(let i=0;i<source.length;i+=4) {
-    const changed = original[i]!==source[i] || original[i+1]!==source[i+1] || original[i+2]!==source[i+2];
-    map.data[i] = changed ? 255 : 5+original[i]*.18;
-    map.data[i+1] = changed ? 128 : 24+original[i+1]*.28;
-    map.data[i+2] = changed ? 64 : 42+original[i+2]*.29;
-    map.data[i+3] = 255;
+  ctx.putImageData(map,0,0);
+  for (const [id,img] of [['beforeCrop',base],['afterCrop',edited],['maskCrop',mask]]) {
+    $('#'+id).getContext('2d').drawImage(img,473,485,704,640,0,0,440,400);
   }
-  maskContext.putImageData(map,0,0);
-  const compare = $('#compare'), drawing = $('.drawing');
-  compare.oninput = () => {
-    drawing.style.setProperty('--pos',compare.value+'%');
-    compare.setAttribute('aria-valuetext','左侧编辑前占 '+compare.value+'%');
+  const compare=$('#compare');
+  let touched=false;
+  const describe=()=>{
+    $('.drawing').style.setProperty('--pos',compare.value+'%');
+    compare.setAttribute('aria-valuetext','底图占 '+compare.value+'%');
   };
-  compare.oninput();
-  function toggle(button, on, off, change) {
-    button.onclick = () => {
-      const active = button.getAttribute('aria-pressed') !== 'true';
-      button.setAttribute('aria-pressed',String(active));
-      button.querySelector('span').textContent = active ? on : off;
-      change(active);
+  compare.oninput=()=>{touched=true;describe()};
+  describe();
+  function toggle(btn,off,on,update){
+    btn.onclick=()=>{
+      const active=btn.getAttribute('aria-pressed')!=='true';
+      btn.setAttribute('aria-pressed',String(active));
+      btn.querySelector('span').textContent=active?on:off;
+      update(active);
     };
   }
-  toggle($('#maskToggle'),'返回对比','标出改动区域',active=>{
-    drawing.classList.toggle('mask',active);
-    compare.hidden = active;
-    mask.hidden = !active;
-    $('.image-notes span').textContent = active?'改动区域 · 参考标注':'编辑前';
+  toggle($('#maskToggle'),'标出改动','返回对比',active=>{
+    $('.drawing').classList.toggle('mask',active);
+    mask.hidden=!active;compare.hidden=active;
+    $('#comparison').textContent=active?'红色是两幅插画中不同的像素':'拖动竖线，移走红帆船';
   });
-
-  const output = $('#compressedScene'), result = output.getContext('2d');
-  const preview = document.createElement('canvas');
-  preview.width=w; preview.height=h;
-  const ctx=preview.getContext('2d',{willReadFrequently:true});
-  const quality=$('#quality'), mode=$('#previewMode');
-  let revision=0, timer, diff=false;
-  ctx.drawImage(edited,0,0);
-  result.drawImage(edited,0,0);
-  function showPreview() {
-    if (!diff) {
-      result.drawImage(preview,0,0);
-      return;
-    }
-    // 对 JPEG 解码前后的绝对 RGB 差值取均值，所有质量档共用同一显示比例。
-    const error = ctx.getImageData(0,0,w,h), rgb = error.data;
-    for(let i=0;i<rgb.length;i+=4) {
-      const magnitude=(Math.abs(rgb[i]-source[i])+Math.abs(rgb[i+1]-source[i+1])+Math.abs(rgb[i+2]-source[i+2]))/3;
-      const t = Math.min(1,magnitude/14);
-      rgb[i]=9+245*t;
-      rgb[i+1]=27+207*Math.pow(t,1.42);
-      rgb[i+2]=52+95*t;
-    }
-    result.putImageData(error,0,0);
+  const source=document.createElement('canvas'),output=$('#compressedScene'),zoom=$('#zoomView');
+  const W=source.width=output.width,H=source.height=output.height;
+  const s=source.getContext('2d'), result=output.getContext('2d');
+  s.drawImage(edited,0,0,W,H);
+  const original=s.getImageData(0,0,W,H).data;
+  result.drawImage(source,0,0);
+  const view=zoom.getContext('2d'), area=$('.inspect'), region=$('#region');
+  let x=516,y=469;
+  function crop(){
+    x=Math.round(Math.min(W-96,Math.max(96,x)));
+    y=Math.round(Math.min(H-69,Math.max(69,y)));
+    region.style.left=x/W*100+'%';region.style.top=y/H*100+'%';
+    view.imageSmoothingEnabled=false;
+    view.drawImage(source,x-96,y-69,192,138,0,0,384,276);
+    view.drawImage(output,x-96,y-69,192,138,384,0,384,276);
+    view.fillStyle='#e8ebe8';view.fillRect(380,0,8,276);
   }
-  toggle($('#diffToggle'),'返回压缩预览','查看压缩差异',active=>{
-    diff=active;
-    mode.textContent=active?'像素差异 · 放大显示':'压缩预览';
-    output.setAttribute('aria-label',active?'明亮区域表示压缩前后的像素差异较大':'帆船插画的 JPEG 压缩预览');
-    showPreview();
+  function move(e) {
+    const box=area.getBoundingClientRect();
+    x=(e.clientX-box.left)*W/box.width;
+    y=(e.clientY-box.top)*H/box.height;
+    crop();
+  }
+  area.onpointerdown=e=>{
+    if(e.button!==0)return;
+    area.setPointerCapture(e.pointerId);
+    move(e);
+  };
+  area.onpointermove=e=>{if(area.hasPointerCapture(e.pointerId))move(e)};
+  region.onkeydown=e=>{
+    const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(v){e.preventDefault();x+=v[0]*18;y+=v[1]*18;crop()}
+  };
+  region.onclick=e=>{if(!e.detail){x=516;y=469;crop()}};
+  crop();
+  const preview=document.createElement('canvas');
+  preview.width=W;preview.height=H;
+  const jpeg=preview.getContext('2d',{willReadFrequently:true});
+  const quality=$('#quality'),mode=$('#previewMode');
+  let revision=0,timer,diff=false;
+  jpeg.drawImage(source,0,0);
+  function redraw(){
+    if(!diff)result.drawImage(preview,0,0);
+    else{
+      const pixels=jpeg.getImageData(0,0,W,H),rgb=pixels.data;
+      for(let i=0;i<rgb.length;i+=4){
+        const strength=Math.abs(rgb[i]-original[i])+Math.abs(rgb[i+1]-original[i+1])+Math.abs(rgb[i+2]-original[i+2]);
+        const t=Math.min(1,strength/45);
+        rgb[i]=21+234*t;rgb[i+1]=24+203*t*t;rgb[i+2]=23+151*t*t;
+      }
+      result.putImageData(pixels,0,0);
+    }
+    crop();
+  }
+  toggle($('#diffToggle'),'查看压缩差异','返回压缩预览',on=>{
+    diff=on;mode.textContent=on?'像素差异（放大显示）':'压缩预览';
+    $('#zoomMode').textContent=on?'像素差异':'压缩后';
+    output.setAttribute('aria-label',on?'像素差异，越亮表示差异越大':'JPEG 压缩预览');
+    redraw();
   });
   quality.oninput=()=>{
-    const ticket = ++revision;
+    const ticket=++revision;
     $('#qualityValue').textContent=quality.value;
     clearTimeout(timer);
     timer=setTimeout(()=>{
-      const jpeg = new Image();
-      jpeg.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
         if(ticket!==revision)return;
-        ctx.drawImage(jpeg,0,0);
-        showPreview();
+        jpeg.drawImage(img,0,0);redraw();
         output.dataset.quality=quality.value;
       };
-      jpeg.onerror=()=>{
-        if(ticket===revision)mode.textContent='当前浏览器无法预览 JPEG';
-      };
-      jpeg.src=edited.toDataURL('image/jpeg',Number(quality.value)/100);
-    },45);
+      img.onerror=()=>{if(ticket===revision)mode.textContent='浏览器无法生成 JPEG 预览'};
+      img.src=source.toDataURL('image/jpeg',Number(quality.value)/100);
+    },35);
   };
   quality.oninput();
-  // 只在首次接近演示时计算，不在滚动过程中重复分析。
-  renderSignals(edited,$('#edges'),$('#residual'),$('#spectrum'));
+  const watch=new IntersectionObserver(items=>{
+    if(!items.some(e=>e.isIntersecting))return;
+    watch.disconnect();
+    renderSignals(source,$('#edges'),$('#residual'),$('#spectrum'));
+  },{rootMargin:'110% 0px'});
+  watch.observe($('#lab'));
+  // While reading, glide the divider over the boat. Once the visitor takes
+  // control leave the divider exactly where they put it.
+  return t=>{
+    if(touched || compare.hidden)return;
+    const p=t*t*(3-2*t);
+    const desired=Math.round(33+p*43);
+    if(Number(compare.value)!==desired){compare.value=desired;describe()}
+  };
 }
 </script>
-<script>const $ = q => document.querySelector(q);
-const all = q => [...document.querySelectorAll(q)];
-const root = document.documentElement;
-const clamp = n => Math.max(0,Math.min(1,n));
-const smooth = n => clamp(n)**2*(3-2*clamp(n));
-const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
-let reduced = reducedQuery.matches;
-const sections = all('main>section');
-const header = $('header'), links=all('nav a'), stories=all('.story');
-const hero=$('#home'), title=$('.intro'), sun=$('.sun'), ranges=$('#ranges'), lake=$('#lake'), birds=$('.birds'), boat=$('.sail');
-const rail=$('.rail'), lab=$('#lab'), frame=$('.lab-frame');
-const map=$('#contours');
-let busy=false, redraw, orbitPhase=-1, trackPage=0;
-function contours(t) {
-  const size=map.width;
-  const ctx=map.getContext('2d');
-  ctx.clearRect(0,0,size,size);
-  ctx.save();ctx.translate(size/2,size/2);ctx.scale(size/1000,size/1000);
-  ctx.rotate(t*1.9);
-  for(let j=0;j<58;j++) {
-    const v=j/58;
-    ctx.beginPath();
-    for(let i=0;i<=192;i++) {
-      const a=i/192*Math.PI*2;
-      const radius=227+167*v+48*Math.sin(a*3+v*4+t*3)+25*Math.cos(a*5-v*2+t);
-      const x=radius*Math.cos(a),y=radius*Math.sin(a);
-      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-    }
-    ctx.closePath();
-    ctx.strokeStyle='hsla('+(178+v*38)+' 60% '+(73+v*10)+'% / '+(.35+.4*Math.sin(v*Math.PI))+')';
-    ctx.lineWidth=1.1;
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-const manual = () => reduced || matchMedia('(max-height:610px)').matches;
-function render() {
-  busy=false;
-  const y=window.scrollY, vh=innerHeight, total=root.scrollHeight-vh;
-  const pos=sections.map(s=>s.getBoundingClientRect());
-  const index=pos.reduce((at,b,i)=>b.top<=vh*.43?i:at,0);
-  const track=Math.max(1,rail.scrollWidth-rail.clientWidth);
-  const trackFraction=manual()?clamp(rail.scrollLeft/track):clamp(-pos[3].top/Math.max(1,pos[3].height-frame.offsetHeight));
-  const b=pos[1], bioP=reduced?1:clamp((vh*.75-b.top)/(b.height-vh*.28));
-  const p=reduced?0:clamp(y/pos[0].height);
-  const stackPos=$('.compression').getBoundingClientRect();
-  const cover=smooth((vh*.82-stackPos.top)/(vh*.60));
-  header.classList.toggle('stuck',y>30);
-  header.classList.toggle('dark',pos[1].top<34 && pos[2].top>34 || pos[4].top<34);
-  $('#progress').style.setProperty('--read',clamp(y/total));
-  links.forEach((link,i)=> {
-    if(index===i+1)link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
+<script>const $=q=>document.querySelector(q);
+const all=q=>[...document.querySelectorAll(q)];
+const root=document.documentElement;
+const motion=$('.motion'), preference=matchMedia('(prefers-reduced-motion: reduce)');
+const nav=all('.nav a[href^="#"]'), targets=nav.map(a=>$(a.hash));
+const gallery=$('#gallery'), studies=all('.study');
+let current=0,frame,reduced=false,start;
+function choose(index){
+  const n=Math.max(0,Math.min(studies.length-1,index));
+  if(n===current)return;
+  current=n;
+  studies.forEach((el,i)=>{
+    el.hidden=i!==n;
+    el.classList.toggle('art-in',i===n);
   });
-  if(pos[0].bottom>-100) {
-    title.style.transform='translateY('+p*vh*.36+'px) scale('+(1+p*.11)+')';
-    title.style.opacity=1-smooth((p-.02)/.5);
-    sun.style.transform='translateY('+p*vh*.23+'px)';
-    birds.style.transform='translate('+p*vh*.28+'px,'+p*vh*.08+'px)';
-    ranges.style.transform='translateY('+p*vh*.115+'px)';
-    lake.style.transform='translateY('+p*vh*.105+'px)';
-    boat.style.transform='translate('+p*-vh*.23+'px,'+p*vh*.062+'px)';
-  }
-  if(b.top<vh && b.bottom>0) {
-    const phase=reduced?.45:bioP;
-    if(Math.abs(orbitPhase-phase)>.002) {contours(phase);orbitPhase=phase}
-    $('.orbit').style.setProperty('--orbit',phase*275+'deg');
-    stories.forEach((s,i)=>{
-      const v=smooth((bioP-.05-i*.16)/.29);
-      s.style.opacity=.15+.85*v;
-      s.style.transform='translateY('+((1-v)*25)+'px)';
-    });
-  }
-  $('.paper').style.transform=reduced||vh<=685?'none':'scale('+(1-cover*.055)+')';
-  if(pos[3].bottom>0 && pos[3].top<vh+20) {
-    rail.style.transform=manual()?'none':'translate3d('+(-trackFraction*track)+'px,0,0)';
-    lab.style.setProperty('--scan',(trackFraction*1200-100)+'%');
-    lab.style.setProperty('--zoom',manual()?1:1+.05*Math.sin(trackFraction*Math.PI));
-    lab.style.setProperty('--shift',trackFraction*200+'%');
-    trackPage=Math.round(trackFraction*2);
-    $('#labPage').textContent='0'+(trackPage+1);
-    $('.prev').disabled=trackFraction<.01;
-    $('.next').disabled=trackFraction>.99;
-  }
-  $('.sea').style.setProperty('--tide',(reduced?0:clamp(pos[4].top/vh)*65)+'%');
+  $('#lab').dataset.index=n;
+  $('#labPage').textContent=n+1;
+  $('.prev').disabled=n===0;
+  $('.next').disabled=n===studies.length-1;
 }
-function schedule() {
-  if(!busy) {busy=true;requestAnimationFrame(render)}
+$('.prev').onclick=()=>choose(current-1);
+$('.next').onclick=()=>choose(current+1);
+gallery.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();choose(current+(e.key==='ArrowLeft'?-1:1));
+  }
+};
+gallery.onpointerdown=e=>{start=[e.clientX,e.clientY];gallery.setPointerCapture(e.pointerId)};
+gallery.onpointerup=e=>{
+  if(!start)return;
+  const dx=e.clientX-start[0],dy=e.clientY-start[1];
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)choose(current+(dx<0?1:-1));
+  start=null;
+};
+const strip=$('.strip'),paper=$('.folio'),intro=$('.intro'),closeup=$('.detail figure');
+const clamp=x=>Math.max(0,Math.min(1,x));
+function draw(){
+  frame=0;
+  const vh=innerHeight;
+  const positions=targets.map(target=>target.getBoundingClientRect());
+  const row=strip.getBoundingClientRect(), crop=$('.detail').getBoundingClientRect();
+  const index=positions.findIndex(b=>b.top<=vh*.4 && b.bottom>vh*.4);
+  nav.forEach((a,i)=>{
+    if(i===index)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+  const scroll=reduced?0:clamp(scrollY/vh);
+  sweep(clamp(scroll*(innerWidth<=740?4.8:2.6)));
+  if(positions[0].top>-vh){
+    intro.style.transform='translateY('+scroll*42+'px)';
+    paper.style.transform='translateY('+scroll*-24+'px)';
+  }
+  const p=reduced?0:clamp((row.top/vh-.45)*2);
+  strip.style.setProperty('--offset',p*23+'px');
+  const t=reduced?0:clamp((crop.top/vh-.5)*2);
+  closeup.style.transform='translateY('+t*42+'px)';
 }
-function paint(){
-  landscape();
-  map.width=map.height=Math.round(Math.min(1300,map.clientWidth*Math.min(devicePixelRatio,2)));
-  orbitPhase=-1;
-  schedule();
-}
-function preference(value) {
+function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+function setMotion(value){
   reduced=value;
   root.classList.toggle('reduced',value);
   root.classList.toggle('animate',!value);
-  $('.motion-label').textContent=value?'动效关闭':'动效开启';
-  $('.motion').setAttribute('aria-label',value?'启用动态效果':'暂停动态效果');
-  if(!value) rail.scrollLeft=0;
-  paint();
+  motion.title=value?'开启动效':'关闭动效';
+  motion.setAttribute('aria-pressed',String(!value));
+  queue();
 }
-function step(direction){
-  const active=clamp(trackPage/2+direction*.5);
-  if(manual()) {
-    rail.scrollTo({left:active*(rail.scrollWidth-rail.clientWidth),behavior:reduced?'instant':'smooth'});
-  } else {
-    const top=lab.getBoundingClientRect().top+scrollY+active*(lab.offsetHeight-frame.offsetHeight);
-    scrollTo({top,behavior:'smooth'});
-  }
-}
-$('.prev').onclick=()=>step(-1);
-$('.next').onclick=()=>step(1);
-$('.motion').onclick=()=>preference(!reduced);
-reducedQuery.addEventListener('change',()=>preference(reducedQuery.matches));
-const observer=new IntersectionObserver(entries=>{
-  for (const e of entries) e.target.classList.toggle('visible',e.isIntersecting);
-},{threshold:.08});
-all('.reveal').forEach(el=>observer.observe(el));
-window.addEventListener('scroll',schedule,{passive:true});
-rail.addEventListener('scroll',schedule,{passive:true});
-window.addEventListener('resize',()=>{clearTimeout(redraw);redraw=setTimeout(paint,120);schedule()});
-preference(reduced);
-const loadLab=new IntersectionObserver(entries=>{
-  if(!entries.some(e=>e.isIntersecting)) return;
-  loadLab.disconnect();
-  setupForensics();
-},{rootMargin:'100% 0px'});
-loadLab.observe($('#work'));
-loadLab.observe(lab);
+motion.onclick=()=>setMotion(!reduced);
+preference.addEventListener('change',e=>setMotion(e.matches));
+window.addEventListener('scroll',queue,{passive:true});
+window.addEventListener('resize',queue,{passive:true});
+const sweep=setupForensics();
+setMotion(preference.matches);
 </script>
 </body>
 </html>
